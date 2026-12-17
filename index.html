@@ -298,6 +298,10 @@ button.mw{font:inherit;text-align:left;cursor:pointer;width:100%}
 .kbtn:hover{background:#3a3e4e;color:#fff}.kx:hover{background:#e0414b}
 .kmenu{display:flex;gap:16px;padding:5px 14px;background:#232532;font-family:var(--sans);font-size:12px;color:#9aa0b0;border-bottom:1px solid #1d1f29}
 .kbody{margin:0;padding:14px 16px 18px;min-height:390px;font-family:var(--mono);font-size:13px;line-height:1.6;color:#dfe3ec;white-space:pre-wrap;background:linear-gradient(180deg,#1a1b26,#151620)}
+.kstatic{min-height:0}.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 26px;margin:14px 0 16px;white-space:normal}
+.fh{color:#e6e6e6;font-weight:700;margin-bottom:6px}.fi{color:#b9c0cf;padding-left:4px;line-height:1.75}
+.fblk{padding:10px 12px;border:1px dashed #2e3346;border-radius:8px;transition:.25s}.fblk:hover{border-color:#367bf0;background:rgba(54,123,240,.06)}
+@media (max-width:960px){.fgrid{grid-template-columns:1fr 1fr}}@media (max-width:600px){.fgrid{grid-template-columns:1fr}}
 .kp1{color:#367bf0}.kp2{color:#367bf0;font-weight:700}.kp3{color:#e6e6e6;font-weight:700}
 .ko{color:#e6e6e6}.kd{color:#6c7489}.kk{color:#ff5c8a}.ks{color:#8ce99a}.kw{color:#ffd166}
 .kc{color:#e6e6e6;animation:pulse 1s steps(1) infinite}
@@ -374,15 +378,6 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:26px
     <div class="card stat hov"><div class="num">1K</div><div class="lbl">EC-Council Hackers4Humanity elite testers</div></div>
   </div>
 
-  <div class="sec-h"><h3>Explore</h3><div class="ln"></div></div>
-  <div class="explore">
-    <a class="card ex hov" href="#about"><span class="ei">👤</span><b>About Me</b><small>Professional introduction &amp; experience</small></a>
-    <a class="card ex hov" href="#certifications"><span class="ei">🏅</span><b>Certifications</b><small>L|PT, C|PENT, C|EH, CISM &amp; more</small></a>
-    <a class="card ex hov" href="#pentesting"><span class="ei">🎯</span><b>Penetration Testing</b><small>Web, API, network &amp; Android projects</small></a>
-    <a class="card ex hov" href="#research"><span class="ei">🔬</span><b>Security Research</b><small>Write-ups &amp; responsible disclosure</small></a>
-    <a class="card ex hov" href="#skills"><span class="ei">🧰</span><b>Technical Skills</b><small>Tools, techniques &amp; languages</small></a>
-    <a class="card ex hov" href="#contact"><span class="ei">✉️</span><b>Contact</b><small>Send me a message directly</small></a>
-  </div>
 
   <div class="sec-h"><h3>Methodology</h3><div class="ln"></div></div>
   <div class="method">
@@ -401,7 +396,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:26px
   <div class="kicker">about --verbose</div>
   <h2 class="title">About Me</h2>
   <p class="lead">Penetration Tester · Application Security · Cybersecurity Analyst — BS Software Engineering.</p>
-  <div class="two">
+  <div>
     <div class="card">
       <p style="color:#c2cfdb">With 2+ years of hands-on offensive security experience, I test web applications, mobile apps and APIs across live production environments and public bug bounty programmes. My approach is manual-first: working primarily in Burp Suite, I dig into the flaws that matter most to attackers — broken access control, injection, authentication bypasses and business logic vulnerabilities.</p>
       <p style="color:#c2cfdb;margin-top:12px">To work faster and go deeper, I build custom Python tooling that automates reconnaissance and streamlines testing workflows.</p>
@@ -410,20 +405,15 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:26px
         <div class="plat"><b>▸</b> YesWeHack</div><div class="plat"><b>▸</b> Bugcrowd</div><div class="plat"><b>▸</b> HackTheBox</div><div class="plat"><b>▸</b> TryHackMe</div><div class="plat"><b>▸</b> PortSwigger</div>
       </div>
     </div>
-    <div class="card" style="padding:8px 10px">
-      <table class="vt">
-        <thead><tr><th>Research focus</th><th>Category</th></tr></thead>
-        <tbody>
-          <tr><td>Insecure Direct Object Reference (IDOR)</td><td>Broken Access Control</td></tr>
-          <tr><td>Stored &amp; Reflected XSS</td><td>Injection</td></tr>
-          <tr><td>SQL Injection (Error / Boolean-based)</td><td>Injection</td></tr>
-          <tr><td>Authentication Bypass &amp; JWT Flaws</td><td>Broken Authentication</td></tr>
-          <tr><td>Session Management Issues</td><td>Broken Authentication</td></tr>
-          <tr><td>Remote Code Execution</td><td>Critical / Injection</td></tr>
-          <tr><td>Business Logic Vulnerabilities</td><td>Insecure Design</td></tr>
-        </tbody>
-      </table>
-    </div>
+  </div>
+  <div class="sec-h"><h3>Research Focus</h3><div class="ln"></div></div>
+  <div class="kali hov">
+    <div class="kbar"><span class="kico">❯_</span><span class="ktitle">danish@kali: ~/research</span><span class="kbtn">–</span><span class="kbtn">□</span><span class="kbtn kx">✕</span></div>
+    <div class="kmenu"><span>File</span><span>Actions</span><span>Edit</span><span>View</span><span>Help</span></div>
+    <div class="kbody kstatic"><span class="kp1">┌──(</span><span class="kp2">danish㉿kali</span><span class="kp1">)-[</span><span class="kp3">~/research</span><span class="kp1">]</span>
+<span class="kp1">└─</span><span class="kp2">$</span> cat research_focus.txt
+<div class="fgrid"><div class="fblk"><div class="fh"><span class="kk">[+]</span> Web Application Security</div><div class="fi"><span class="kp1">├─</span> OWASP Top 10 vulnerabilities</div><div class="fi"><span class="kp1">├─</span> Authentication and authorization flaws</div><div class="fi"><span class="kp1">├─</span> SQL Injection, XSS and SSRF</div><div class="fi"><span class="kp1">└─</span> Business logic vulnerabilities</div></div><div class="fblk"><div class="fh"><span class="kk">[+]</span> API Security</div><div class="fi"><span class="kp1">├─</span> REST API security assessments</div><div class="fi"><span class="kp1">├─</span> Broken Object Level Authorization (BOLA)</div><div class="fi"><span class="kp1">├─</span> Authentication and access control</div><div class="fi"><span class="kp1">└─</span> API misconfiguration and data exposure</div></div><div class="fblk"><div class="fh"><span class="kk">[+]</span> Network Penetration Testing</div><div class="fi"><span class="kp1">├─</span> Network vulnerability assessment</div><div class="fi"><span class="kp1">├─</span> Active Directory security</div><div class="fi"><span class="kp1">├─</span> Privilege escalation</div><div class="fi"><span class="kp1">└─</span> Network infrastructure security</div></div><div class="fblk"><div class="fh"><span class="kk">[+]</span> Mobile Application Security</div><div class="fi"><span class="kp1">├─</span> Android application security</div><div class="fi"><span class="kp1">├─</span> Static and dynamic analysis</div><div class="fi"><span class="kp1">├─</span> Insecure data storage</div><div class="fi"><span class="kp1">└─</span> Runtime instrumentation and traffic analysis</div></div><div class="fblk"><div class="fh"><span class="kk">[+]</span> Vulnerability Research &amp; Exploitation</div><div class="fi"><span class="kp1">├─</span> Vulnerability discovery and validation</div><div class="fi"><span class="kp1">├─</span> Proof-of-concept development</div><div class="fi"><span class="kp1">├─</span> Security misconfigurations</div><div class="fi"><span class="kp1">└─</span> Responsible vulnerability disclosure</div></div><div class="fblk"><div class="fh"><span class="kk">[+]</span> Security Automation &amp; AI</div><div class="fi"><span class="kp1">├─</span> Automated security testing</div><div class="fi"><span class="kp1">├─</span> Security testing in CI/CD pipelines</div><div class="fi"><span class="kp1">├─</span> AI-assisted vulnerability analysis</div><div class="fi"><span class="kp1">└─</span> Source code security analysis</div></div></div><span class="kp1">┌──(</span><span class="kp2">danish㉿kali</span><span class="kp1">)-[</span><span class="kp3">~/research</span><span class="kp1">]</span>
+<span class="kp1">└─</span><span class="kp2">$</span> <span class="kc">▋</span></div>
   </div>
   <div class="sec-h"><h3>Professional Experience</h3><div class="ln"></div></div>
   <div class="timeline">
@@ -725,23 +715,19 @@ document.getElementById('myWu').addEventListener('click',e=>{const b=e.target.cl
 document.getElementById('rdClose').onclick=closeWU;rd.onclick=e=>{if(e.target===rd)closeWU()};
 addEventListener('keydown',e=>{if(e.key==='Escape')closeWU()});
 const PT=[
- {c:"web",t:"Web Application VAPT — Bug Bounty",tag:"WEB · YesWeHack · 2024–2026",p:"Manual-first testing of live production web applications in public bug bounty programmes, focused on the flaws automated scanners miss.",
+ {c:"web",t:"Web Application VAPT — Bug Bounty",tag:"WEB · YesWeHack",p:"Manual-first testing of live production web applications in public bug bounty programmes, focused on the flaws automated scanners miss.",
   l:["Reported critical, high and medium bugs incl. RCE, IDOR, stored & reflected XSS, SQLi and auth bypass","Burp Suite-driven testing of access control, session handling and business logic","Reports with root cause, reproduction steps, impact, CVSS v3.1 and OWASP Top 10 mapping"],k:["Burp Suite","OWASP Top 10","CVSS v3.1"]},
- {c:"web",t:"Client Source Code & Web Assessments",tag:"WEB · Dependibot · 2026–Present",p:"Security assessments of source code, web apps and servers combining SAST and DAST with manual verification so only confirmed issues reach the client.",
-  l:["SAST + DAST pipeline with hand-validated findings","PoC evidence, CVSS ratings and clear remediation advice","Retesting after developer fixes"],k:["SAST","DAST","Code Review"]},
- {c:"web",t:"XXE — Local File Disclosure via File Upload",tag:"WEB · Bug bounty",p:"An XML-parsing file upload feature resolved external entities, allowing local server files to be read. Documented with PoC and remediation.",
-  l:["XXE payload in uploaded XML document (CVSS 7.5)","Local file disclosure from the application server","Fix: disable DTDs and external entity resolution"],k:["XXE","File Upload","Injection"]},
- {c:"api",t:"API Security Testing — OWASP API Top 10",tag:"API · Dependibot & bug bounty",p:"Testing REST APIs for broken object-level authorisation, authentication weaknesses and logic flaws using the OWASP API Security Top 10 as baseline.",
-  l:["JWT 'none' algorithm bypass leading to authentication bypass (CVSS 9.1)","Privilege escalation via mass assignment (CVSS 9.1)","IDOR / BOLA exposing other users' profile data"],k:["JWT","BOLA/IDOR","Mass Assignment"]},
- {c:"api",t:"SSRF — Cloud Metadata Exposure",tag:"API · Lab research",p:"Server-side request forgery in a URL-fetching endpoint pivoted to the AWS instance metadata service to expose cloud credentials.",
-  l:["Internal request forgery to 169.254.169.254","Impact analysis: IAM credential exposure","Fixes: allow-lists, IMDSv2, egress filtering"],k:["SSRF","AWS","IMDS"]},
- {c:"net",t:"Active Directory Attack Lab",tag:"NETWORK · Internal attack simulation",p:"Built a Windows AD network (domain controller, member servers, Linux hosts) and attacked it end to end, mapping every attack path to MITRE ATT&CK.",
+ {c:"web",t:"Client Source Code & Web Penetration Testing",tag:"WEB · Dependibot",p:"Security assessments of client source code, web applications and servers, combining SAST and DAST with manual verification so only confirmed issues reach the client.",
+  l:["SAST + DAST with every finding validated by hand","PoC evidence, CVSS ratings and clear remediation advice","Retesting after developers apply fixes"],k:["SAST","DAST","Code Review"]},
+ {c:"api",t:"API Security Testing — OWASP API Top 10",tag:"API · Dependibot",p:"Testing client REST APIs against the OWASP API Security Top 10, with extra attention to authorisation, authentication and business logic.",
+  l:["Broken Object Level Authorization (BOLA / IDOR)","Authentication, JWT and access-control weaknesses","Mass assignment, misconfiguration and excessive data exposure"],k:["OWASP API Top 10","BOLA","JWT"]},
+ {c:"api",t:"Testing 60+ Companies' APIs via Bug Bounty",tag:"API · YesWeHack",p:"API security testing across more than 60 companies' programmes on YesWeHack, hunting authorisation and data-exposure flaws in production APIs.",
+  l:["Object- and function-level authorisation testing across user roles","Authentication, session and token handling flaws","Responsible disclosure with reproducible PoCs and impact analysis"],k:["REST APIs","Burp Suite","Responsible Disclosure"]},
+ {c:"net",t:"Active Directory Penetration Testing — Internal Client AD",tag:"NETWORK · Trillium InfoSec",p:"Internal penetration test of a client's Active Directory environment, identifying attack paths from a standard domain user towards privileged access.",
+  l:["Domain enumeration and attack-path mapping","Kerberos-based attacks, credential weaknesses and misconfigurations","Privilege escalation findings reported with risk ratings and remediation"],k:["Active Directory","BloodHound","Impacket"]},
+ {c:"net",t:"Active Directory Attack Lab",tag:"NETWORK · Lab",p:"Built a Windows AD network (domain controller, member servers, Linux hosts) and attacked it end to end, mapping every attack path to MITRE ATT&CK.",
   l:["Kerberoasting and AS-REP Roasting","Credential dumping and pass-the-hash","Escalation to Domain Admin; lateral movement documented"],k:["BloodHound","Impacket","MITRE ATT&CK"]},
- {c:"net",t:"NetRecon — Port Scanner & Service Fingerprinter",tag:"NETWORK · Open-source tool",p:"Python port scanner with service fingerprinting, banner grabbing, version detection and per-port risk ratings — zero dependencies.",
-  l:["Multi-threaded scanning across all 65,535 ports","FIN / NULL / XMAS / ACK scans, source-port spoofing, fragmentation","IDS evasion via randomised order and scan delays"],k:["Python","Nmap-style","Firewall Evasion"],u:"https://github.com/DanishAbbas72/NetRecon"},
- {c:"net",t:"SubPecordonion — Recon Automation",tag:"NETWORK · Open-source tool",p:"Modular Python recon utility that maps an attack surface in one run: subdomains, live hosts, top ports and spidered endpoints.",
-  l:["Multi-engine subdomain enumeration","Live host detection and top-100 port scan","Katana spidering for hidden and parameterised URLs"],k:["Python","Recon","Katana"],u:"https://github.com/DanishAbbas72/SubPecordonion"},
- {c:"android",t:"Mobile Banking App — Black-Box Pentest",tag:"ANDROID · Black-box assessment",p:"Tested an Android banking application with no inside knowledge. After bypassing SSL pinning, server-side permission checks could be tested directly.",
+ {c:"android",t:"Mobile Banking App",tag:"ANDROID · Black-box assessment",p:"Tested an Android banking application with no inside knowledge. After bypassing SSL pinning, server-side permission checks could be tested directly.",
   l:["SSL pinning bypass with Frida / Objection","Static analysis with MobSF, JADX and Apktool","Findings reported against OWASP Mobile Top 10 with severity and fixes"],k:["Frida","MobSF","Mobile Top 10"]}
 ];
 const ptG=document.getElementById('ptGrid');

@@ -401,7 +401,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:26px
       <div class="loc"><span>📍 <b>Islamabad, Pakistan</b></span><span>🎓 <b>BS Software Engineering</b></span><span>🛡️ <b>L|PT (Master)</b></span></div>
     </div>
     <div class="kali hov" id="kali">
-      <div class="kbar"><span class="kico">❯_</span><span class="ktitle">danish@kali: ~</span><span class="kbtn">–</span><span class="kbtn">□</span><span class="kbtn kx">✕</span></div>
+      <div class="kbar"><span class="kico">❯_</span><span class="ktitle">Danish@HackerWorkstation: ~</span><span class="kbtn">–</span><span class="kbtn">□</span><span class="kbtn kx">✕</span></div>
       <div class="kmenu"><span>File</span><span>Actions</span><span>Edit</span><span>View</span><span>Help</span></div>
       <pre class="kbody" id="kbody"></pre>
     </div>
@@ -782,7 +782,7 @@ ptG.innerHTML=PT.map(x=>`<div class="card pt hov" data-c="${x.c}"><div class="ta
 document.querySelectorAll('#ptFilters .fbtn').forEach(b=>b.onclick=()=>{document.querySelectorAll('#ptFilters .fbtn').forEach(x=>x.classList.remove('on'));b.classList.add('on');ptG.querySelectorAll('.pt').forEach(e=>e.style.display=(b.dataset.f==='all'||e.dataset.c===b.dataset.f)?'':'none')});
 
 /* ---------- kali terminal ---------- */
-(function(){const el=document.getElementById('kbody');const P='<span class="kp1">┌──(</span><span class="kp2">danish㉿kali</span><span class="kp1">)-[</span><span class="kp3">~</span><span class="kp1">]</span>\n<span class="kp1">└─</span><span class="kp2">$</span> ';
+(function(){const el=document.getElementById('kbody');const P='<span class="kp1">┌──(</span><span class="kp2">Danish㉿HackerWorkstation</span><span class="kp1">)-[</span><span class="kp3">~</span><span class="kp1">]</span>\n<span class="kp1">└─</span><span class="kp2">$</span> ';
  const seq=[["cmd","whoami"],["out",'<span class="ko">danish-abbas</span>\n<span class="kd"># Penetration Tester · AppSec · Cybersecurity Analyst</span>\n\n'],["cmd","cat profile.yaml"],["out",
 '<span class="kk">name:</span>      <span class="ks">Danish Abbas</span>\n<span class="kk">role:</span>      <span class="ks">Penetration Tester</span>\n<span class="kk">focus:</span>     [Web, API, Mobile, Network, AD]\n<span class="kk">baseline:</span>  OWASP Top 10 / API / Mobile\n<span class="kk">location:</span>  Islamabad, Pakistan\n<span class="kk">platforms:</span> [YesWeHack, Bugcrowd, HTB,\n            TryHackMe, PortSwigger]\n<span class="kk">certs:</span>     [LPT-Master, CPENT, CISM, CEH,\n            CHFI, eCPPT, eJPT, CLLMSP, CC]\n<span class="kk">status:</span>    <span class="kw">open_to_opportunities</span>\n\n']];
  let html='',i=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;

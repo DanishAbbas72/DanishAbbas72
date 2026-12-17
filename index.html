@@ -629,10 +629,10 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:26px
       <div class="row" style="display:flex;gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)"><span class="ico">📍</span><span><small>LOCATION</small>Islamabad, Pakistan (PKT, UTC+5)</span></div>
     </div>
     <div class="card">
-      <form id="cform" action="https://formsubmit.co/danish.infosec12@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="New message from your portfolio">
-        <input type="hidden" name="_template" value="table">
-        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+      <form id="cform" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="a45745ea-96bd-432f-bed6-ce0d6a1ec361">
+        <input type="hidden" name="subject" value="New message from your portfolio">
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" aria-hidden="true">
         <div class="frow">
           <div class="f"><label for="nm">Name *</label><input id="nm" name="name" required placeholder="Your name"></div>
           <div class="f"><label for="em">Email *</label><input id="em" type="email" name="email" required placeholder="you@company.com"></div>
@@ -644,7 +644,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:26px
         <div class="f"><label for="ms">Message *</label><textarea id="ms" name="message" required placeholder="Tell me about the opportunity…"></textarea></div>
         <button class="btn p" type="submit" id="sbtn">Send message ↗</button>
         <div class="fmsg" id="fmsg" role="status" aria-live="polite"></div>
-        <p style="color:var(--muted);font-size:12px;margin-top:10px">Your message is delivered via FormSubmit, which may ask you to verify you are human.</p>
+        <p style="color:var(--muted);font-size:12px;margin-top:10px">Your message is securely forwarded via Web3Forms.</p>
       </form>
     </div>
   </div>
@@ -795,20 +795,38 @@ document.querySelectorAll('#ptFilters .fbtn').forEach(b=>b.onclick=()=>{document
 /* ---------- hover spotlight ---------- */
 document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.hov');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')});
 /* ---------- contact form ---------- */
-// Native POST lets FormSubmit handle delivery, activation and spam verification.
 const contactForm=document.getElementById('cform');
 const contactStatus=document.getElementById('fmsg');
 const sendButton=document.getElementById('sbtn');
-contactForm.addEventListener('submit',()=>{
+contactForm.addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(sendButton.disabled)return;
   sendButton.disabled=true;
   sendButton.textContent='Sending…';
   contactStatus.className='fmsg';
-  contactStatus.textContent='Submitting your message…';
-});
-window.addEventListener('pageshow',()=>{
-  sendButton.disabled=false;
-  sendButton.textContent='Send message ↗';
-  contactStatus.textContent='';
+  contactStatus.textContent='Sending your message…';
+  const payload=Object.fromEntries(new FormData(contactForm));
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),20000);
+  try{
+    const response=await fetch(contactForm.action,{
+      method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(payload),signal:controller.signal
+    });
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok||result.success!==true)throw new Error(typeof result.message==='string'?result.message:'Email service did not accept the message.');
+    contactStatus.className='fmsg ok';
+    contactStatus.textContent='✓ Message sent. I will get back to you soon.';
+    contactForm.reset();
+  }catch(error){
+    contactStatus.className='fmsg err';
+    contactStatus.textContent=error.name==='AbortError'?'Delivery could not be confirmed. Your details are still here. Please try again later or email me directly.':'Could not confirm delivery. Your details are still here. Please try again or email me directly.';
+    console.warn('Contact form:',error.message);
+  }finally{
+    clearTimeout(timeout);
+    sendButton.disabled=false;
+    sendButton.textContent='Send message ↗';
+  }
 });
 go();
 </script>

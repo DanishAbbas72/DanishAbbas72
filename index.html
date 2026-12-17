@@ -54,6 +54,7 @@ section.page.active{display:block}
 
 .kicker{font-family:var(--mono);color:var(--acc);font-size:13px;letter-spacing:.08em;margin-bottom:10px}
 .kicker::before{content:"// "}
+.kicker.noslash::before{content:none}
 h1,h2,h3{line-height:1.15}
 h2.title{font-size:clamp(28px,4vw,42px);margin-bottom:10px}
 .lead{color:var(--muted);max-width:760px;margin-bottom:30px}
@@ -140,7 +141,8 @@ h2.title{font-size:clamp(28px,4vw,42px);margin-bottom:10px}
 .cert{padding:0;overflow:hidden;cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s;display:flex;flex-direction:column}
 .cert:hover{transform:translateY(-4px);border-color:rgba(57,255,159,.45);box-shadow:0 18px 40px rgba(0,0,0,.45)}
 .cert .thumb{aspect-ratio:1.38;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
-.cert .thumb canvas{width:100%;height:100%;object-fit:contain;display:block}
+.cert .thumb img{width:100%;height:100%;object-fit:contain;display:block;opacity:0;transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.2,1);-webkit-user-drag:none;user-select:none;pointer-events:none}
+.cert .thumb img.in{opacity:1}
 .cert .thumb .ld{font-family:var(--mono);font-size:12px;color:#556}
 .cert .badge{position:absolute;top:10px;left:10px;font-family:var(--mono);font-size:11px;font-weight:700;padding:4px 9px;border-radius:6px;background:rgba(7,11,16,.85);color:var(--acc);border:1px solid rgba(57,255,159,.4)}
 .cert .info{padding:16px 18px 18px;flex:1;display:flex;flex-direction:column}
@@ -154,7 +156,10 @@ h2.title{font-size:clamp(28px,4vw,42px);margin-bottom:10px}
 .modal .mh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
 .modal .mh b{font-size:15px}
 .modal .mb{overflow:auto;background:#fff;display:flex;justify-content:center}
-.modal .mb canvas{max-width:100%;height:auto}
+.modal .mb{position:relative;user-select:none;-webkit-user-select:none}
+.modal .mb .pv{max-width:100%;height:auto;display:block;width:1000px;pointer-events:none;-webkit-user-drag:none}
+.modal .mb .wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;font:700 clamp(18px,3.4vw,34px)/1 var(--mono);color:rgba(10,40,30,.10);transform:rotate(-22deg);letter-spacing:.06em;white-space:nowrap}
+@media print{.modal,#certifications{display:none!important}}
 .modal .mf{display:flex;gap:10px;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
 .x{background:none;border:1px solid var(--line2);color:var(--text);border-radius:8px;padding:4px 10px;cursor:pointer;font-family:var(--mono)}
 
@@ -250,8 +255,8 @@ form textarea{min-height:150px;resize:vertical}
 .skill-card .chip,.pt .chip,.proj .chip{transition:.2s}
 .chip:hover{color:#04140c;background:var(--acc);border-color:var(--acc);transform:translateY(-2px)}
 .plat{transition:.25s}.plat:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-2px)}
-.cert .thumb canvas{transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .4s}
-.cert:hover .thumb canvas{transform:scale(1.06)}
+
+.cert:hover .thumb img{transform:scale(1.06)}
 .cert .thumb::after{content:"View certificate ↗";position:absolute;inset:auto 0 0 0;padding:10px;text-align:center;font-family:var(--mono);font-size:12px;font-weight:700;color:#04140c;background:var(--acc);transform:translateY(100%);transition:transform .3s}
 .cert:hover .thumb::after{transform:none}
 .cert:hover .abbr{letter-spacing:.04em}.cert .abbr{transition:letter-spacing .3s}
@@ -311,13 +316,13 @@ button.mw{font:inherit;text-align:left;cursor:pointer;width:100%}
 
 /* avatar */
 .avatar-row{display:flex;align-items:center;gap:26px;margin-bottom:14px}
-.avatar{position:relative;width:156px;height:156px;flex:none}
+.avatar{position:relative;width:196px;height:196px;flex:none}
 .av-ring{position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(from 0deg,var(--acc),var(--acc2),rgba(34,211,238,0) 35%,rgba(57,255,159,0) 55%,var(--acc) 80%,var(--acc2));animation:avspin 5s linear infinite}
 .av-glow{position:absolute;inset:-18px;border-radius:50%;background:radial-gradient(circle,rgba(57,255,159,.28),transparent 65%);filter:blur(10px);animation:pulse 3s ease-in-out infinite}
 .av-img{position:absolute;inset:0;border-radius:50%;border:5px solid var(--bg);background:#0b0b0b url("https://avatars.githubusercontent.com/u/102367395?s=460") 50% 0%/165% no-repeat;box-shadow:inset 0 0 0 1px rgba(57,255,159,.25);transition:background-size .6s cubic-bezier(.2,.8,.2,1),transform .6s}
 .avatar:hover .av-img{background-size:180%;transform:scale(1.03)}
 .avatar:hover .av-ring{animation-duration:1.6s}
-.av-dot{position:absolute;right:12px;bottom:12px;width:22px;height:22px;border-radius:50%;background:var(--acc);border:4px solid var(--bg);box-shadow:0 0 14px var(--acc);z-index:2}
+.av-dot{position:absolute;right:16px;bottom:16px;width:22px;height:22px;border-radius:50%;background:var(--acc);border:4px solid var(--bg);box-shadow:0 0 14px var(--acc);z-index:2}
 .av-dot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--acc);animation:avping 2s ease-out infinite}
 @keyframes avspin{to{transform:rotate(360deg)}}
 @keyframes avping{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
@@ -326,7 +331,7 @@ button.mw{font:inherit;text-align:left;cursor:pointer;width:100%}
 .av-pill i{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 8px var(--acc);animation:pulse 1.6s infinite}
 .av-tags{display:flex;gap:6px;flex-wrap:wrap}
 .av-tags span{font-family:var(--mono);font-size:11.5px;color:var(--acc2);border:1px solid rgba(34,211,238,.35);border-radius:6px;padding:3px 8px;background:rgba(34,211,238,.05)}
-@media (max-width:600px){.avatar{width:118px;height:118px}.avatar-row{gap:18px}}
+@media (max-width:600px){.avatar{width:140px;height:140px}.avatar-row{gap:18px}}
 @media (prefers-reduced-motion:reduce){.av-ring,.av-glow,.av-dot::after{animation:none}}
 footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:26px 22px;text-align:center;color:var(--dim);font-family:var(--mono);font-size:12.5px}
 
@@ -381,9 +386,8 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:26px
           <span class="av-dot" title="Open to opportunities"></span>
         </div>
         <div class="av-meta">
-          <div class="kicker" style="margin:0">penetration tester · islamabad</div>
+          <div class="kicker noslash" style="margin:0;font-size:14px">Penetration Tester · Pakistan</div>
           <div class="av-pill"><i></i>Open to opportunities</div>
-          <div class="av-tags"><span>L|PT Master</span><span>C|PENT</span><span>CISM</span></div>
         </div>
       </div>
       <h1>Hi, I'm <span class="g">Danish Abbas</span></h1>
@@ -660,7 +664,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:26px
   <div class="mf" id="mFoot"></div>
 </div></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="cert-thumbs.js" async></script>
 <script>
 /* ---------- data ---------- */
 const CERTS=[
@@ -705,25 +709,36 @@ function counters(){document.querySelectorAll('[data-count]').forEach(e=>{const 
 /* ---------- certificates ---------- */
 const grid=document.getElementById('certGrid');
 grid.innerHTML=CERTS.map((c,k)=>`<div class="card cert hov" data-c="${c.c}" data-k="${k}" tabindex="0">
-  <div class="thumb"><canvas data-f="certs/${encodeURIComponent(c.f)}"></canvas><span class="ld">loading…</span>${c.star?'<span class="badge">★ FEATURED</span>':''}</div>
+  <div class="thumb"><img alt="${c.a} certificate" data-k="${k}" decoding="async" draggable="false"><span class="ld">loading…</span>${c.star?'<span class="badge">★ FEATURED</span>':''}</div>
   <div class="info"><div class="abbr">${c.a}</div><h4>${c.n}</h4><div class="iss">${c.i}</div>
   <div class="meta"><span>${c.d}</span><span>${c.id?'ID '+c.id:(c.v?'verifiable':'')}</span></div></div></div>`).join('');
 document.querySelectorAll('#filters .fbtn').forEach(b=>b.onclick=()=>{document.querySelectorAll('#filters .fbtn').forEach(x=>x.classList.remove('on'));b.classList.add('on');
   grid.querySelectorAll('.cert').forEach(e=>e.style.display=(b.dataset.f==='all'||e.dataset.c===b.dataset.f)?'':'none')});
-let pdfReady=false,rendered=false;
+let pdfReady=false,pdfLoading=null;
+function loadPdf(){if(window.pdfjsLib)return Promise.resolve();if(pdfLoading)return pdfLoading;
+  pdfLoading=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)});return pdfLoading}
 function initPdf(){if(pdfReady||!window.pdfjsLib)return !!window.pdfjsLib;pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';pdfReady=true;return true}
-async function draw(url,canvas,width){const pdf=await pdfjsLib.getDocument(url).promise;const pg=await pdf.getPage(1);let vp=pg.getViewport({scale:1});
+async function draw(url,canvas,width){const pdf=await pdfjsLib.getDocument({url,disableAutoFetch:true}).promise;const pg=await pdf.getPage(1);let vp=pg.getViewport({scale:1});
   const sc=width/vp.width;vp=pg.getViewport({scale:sc});canvas.width=vp.width;canvas.height=vp.height;await pg.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise;return canvas}
 function trim(cv){const x=cv.getContext('2d'),{width:w,height:h}=cv,d=x.getImageData(0,0,w,h).data;let t=h,b=0,l=w,r=0;
   for(let y=0;y<h;y+=2)for(let X=0;X<w;X+=2){const i=(y*w+X)*4;if(d[i]<235||d[i+1]<235||d[i+2]<235){if(y<t)t=y;if(y>b)b=y;if(X<l)l=X;if(X>r)r=X}}
   if(b<=t||r<=l)return cv;const o=document.createElement('canvas');o.width=r-l+8;o.height=b-t+8;const ox=o.getContext('2d');ox.fillStyle='#fff';ox.fillRect(0,0,o.width,o.height);ox.drawImage(cv,l-4,t-4,o.width,o.height,0,0,o.width,o.height);return o}
-async function renderThumbs(){if(rendered)return;if(!initPdf()){setTimeout(renderThumbs,300);return}rendered=true;
-  for(const cv of grid.querySelectorAll('canvas[data-f]')){try{const tmp=document.createElement('canvas');await draw(cv.dataset.f,tmp,700);const t=trim(tmp);
-    cv.width=t.width;cv.height=t.height;cv.getContext('2d').drawImage(t,0,0);cv.nextElementSibling.remove()}catch(e){cv.nextElementSibling.textContent='Open certificate ↗'}}}
-const modal=document.getElementById('modal');
-async function openCert(k){const c=CERTS[k];document.getElementById('mTitle').textContent=c.a+' — '+c.n;const mb=document.getElementById('mBody');mb.innerHTML='<p style="padding:40px;color:#456;font-family:monospace">loading…</p>';
-  document.getElementById('mFoot').innerHTML=`<a class="btn p" href="certs/${encodeURIComponent(c.f)}" target="_blank" rel="noopener">Open PDF ↗</a>${c.v?`<a class="btn" href="${c.v}" target="_blank" rel="noopener">Verify online ↗</a>`:''}<span style="margin-left:auto;font-family:var(--mono);font-size:12.5px;color:var(--muted);align-self:center">${c.i} · ${c.d}${c.id?' · ID '+c.id:''}</span>`;
-  modal.classList.add('open');if(!initPdf()){mb.innerHTML='';return}try{const tmp=document.createElement('canvas');await draw('certs/'+encodeURIComponent(c.f),tmp,1500);mb.innerHTML='';mb.appendChild(trim(tmp))}catch(e){mb.innerHTML='<p style="padding:40px">Preview unavailable — use “Open PDF”.</p>'}}
+let rendered=false;
+function renderThumbs(){if(rendered)return;if(!window.CERT_THUMBS){setTimeout(renderThumbs,120);return}rendered=true;
+  grid.querySelectorAll('img[data-k]').forEach(im=>{im.onload=()=>{im.classList.add('in');const l=im.nextElementSibling;if(l&&l.classList.contains('ld'))l.remove()};im.src=CERT_THUMBS[+im.dataset.k]});
+  (window.requestIdleCallback||setTimeout)(()=>loadPdf().catch(()=>{}))}
+const modal=document.getElementById('modal');let openK=-1;
+async function openCert(k){const c=CERTS[k];openK=k;document.getElementById('mTitle').textContent=c.a+' — '+c.n;const mb=document.getElementById('mBody');
+  mb.innerHTML='';if(window.CERT_THUMBS){const pv=new Image();pv.src=CERT_THUMBS[k];pv.className='pv';pv.draggable=false;pv.alt='';mb.appendChild(pv)}
+  const wm=document.createElement('div');wm.className='wm';wm.textContent='Danish Abbas · Portfolio preview';mb.appendChild(wm);
+  document.getElementById('mFoot').innerHTML=`${c.v?`<a class="btn p" href="${c.v}" target="_blank" rel="noopener">Verify online ↗</a>`:''}<span style="margin-left:auto;font-family:var(--mono);font-size:12.5px;color:var(--muted);align-self:center">${c.i} · ${c.d}${c.id?' · ID '+c.id:''}</span>`;
+  modal.classList.add('open');
+  try{await loadPdf();initPdf();const tmp=document.createElement('canvas');await draw('certs/'+encodeURIComponent(c.f),tmp,1500);if(openK!==k)return;
+    const out=trim(tmp);out.className='pv';const old=mb.querySelector('.pv');if(old)old.replaceWith(out);else mb.prepend(out)}catch(e){}}
+/* view-only: block save / drag / right-click on certificates */
+['contextmenu','dragstart','copy'].forEach(ev=>{grid.addEventListener(ev,e=>e.preventDefault());modal.addEventListener(ev,e=>e.preventDefault())});
+document.addEventListener('keydown',e=>{if(!modal.classList.contains('open'))return;if(e.key==='Escape')modal.classList.remove('open');
+  if((e.ctrlKey||e.metaKey)&&['s','p','c'].includes(e.key.toLowerCase()))e.preventDefault()});
 grid.addEventListener('click',e=>{const el=e.target.closest('.cert');if(el)openCert(+el.dataset.k)});
 grid.addEventListener('keydown',e=>{const el=e.target.closest('.cert');if(el&&e.key==='Enter')openCert(+el.dataset.k)});
 document.getElementById('mClose').onclick=()=>modal.classList.remove('open');
@@ -780,12 +795,21 @@ document.querySelectorAll('#ptFilters .fbtn').forEach(b=>b.onclick=()=>{document
 /* ---------- hover spotlight ---------- */
 document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.hov');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')});
 /* ---------- contact form ---------- */
+const W3F_KEY=''; /* optional Web3Forms access key — if set, used first */
+function withTimeout(p,ms){return Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms))])}
+async function viaFormSubmit(fd){const r=await withTimeout(fetch('https://formsubmit.co/ajax/danish.infosec12@gmail.com',{method:'POST',headers:{'Accept':'application/json'},body:fd}),15000);
+  const j=await r.json().catch(()=>({}));if(r.ok&&(j.success===true||j.success==='true'))return true;throw new Error(j.message||('HTTP '+r.status))}
+async function viaWeb3(fd){const o=Object.fromEntries(fd);o.access_key=W3F_KEY;o.subject=o._subject;o.from_name='Portfolio — '+o.name;
+  const r=await withTimeout(fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(o)}),15000);
+  const j=await r.json().catch(()=>({}));if(j.success)return true;throw new Error(j.message||('HTTP '+r.status))}
 document.getElementById('cform').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=document.getElementById('fmsg'),b=document.getElementById('sbtn');
-  b.disabled=true;b.textContent='Sending…';m.className='fmsg';m.textContent='';
-  try{const r=await fetch('https://formsubmit.co/ajax/danish.infosec12@gmail.com',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)});const j=await r.json().catch(()=>({}));
-    if(r.ok&&(j.success===true||j.success==='true')){m.className='fmsg ok';m.textContent='✓ Message sent. I will get back to you soon.';f.reset()}
-    else throw new Error(j.message||'failed')}
-  catch(err){m.className='fmsg err';m.innerHTML='Could not send right now. Please email <a href="mailto:danish.infosec12@gmail.com">danish.infosec12@gmail.com</a> directly.'}
+  if(f._honey&&f._honey.value)return;
+  b.disabled=true;b.textContent='Sending…';m.className='fmsg';m.textContent='';const fd=new FormData(f);let ok=false;
+  for(const fn of (W3F_KEY?[viaWeb3,viaFormSubmit]:[viaFormSubmit])){try{if(await fn(new FormData(f))){ok=true;break}}catch(err){console.warn('contact:',err.message)}}
+  if(ok){m.className='fmsg ok';m.textContent='✓ Message sent. I will get back to you soon.';f.reset()}
+  else{const o=Object.fromEntries(fd);const body=`Name: ${o.name}\nEmail: ${o.email}\nOrganization: ${o.organization||'-'}\nTopic: ${o.topic}\n\n${o.message}`;
+    const href='mailto:danish.infosec12@gmail.com?subject='+encodeURIComponent('Portfolio: '+o.topic)+'&body='+encodeURIComponent(body);
+    m.className='fmsg err';m.innerHTML='The mail service did not respond. <a href="'+href+'">Send it from your email app instead ↗</a> — your message is already filled in.'}
   b.disabled=false;b.textContent='Send message ↗'});
 go();
 </script>

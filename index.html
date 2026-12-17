@@ -213,8 +213,36 @@ form textarea{min-height:150px;resize:vertical}
 .fmsg.ok{color:var(--acc)}.fmsg.err{color:var(--crit)}
 .hp{position:absolute;left:-9999px}
 
+.explore{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ex{display:flex;flex-direction:column;gap:4px;color:var(--text);transition:.2s}
+.ex:hover{text-decoration:none;border-color:var(--acc);transform:translateY(-3px)}
+.ex .ei{font-size:24px}.ex b{font-size:17px}.ex small{color:var(--muted)}
+.disclose{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.disclose .card{padding:16px}.disclose b{display:block;font-family:var(--mono);color:var(--acc);font-size:14px}.disclose small{color:var(--muted)}
+.myw{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mw{display:flex;flex-direction:column;gap:6px;color:var(--text);padding:18px}
+.mw:hover{text-decoration:none;border-color:var(--acc)}
+.mw .r{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:12px;color:var(--dim)}
+.mw b{font-size:15.5px;line-height:1.35}.mw small{color:var(--acc2);font-family:var(--mono);font-size:12px}
+.sev.med{background:rgba(255,209,102,.12);color:var(--med);border:1px solid rgba(255,209,102,.4)}
+.pt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.pt .tag{font-family:var(--mono);font-size:12px;color:var(--acc);margin-bottom:6px}
+.pt h4{font-size:19px;margin-bottom:8px}.pt p{color:#c2cfdb;font-size:14.5px}
+.pt ul{list-style:none;margin:10px 0}.pt li{position:relative;padding-left:20px;margin:5px 0;font-size:14px;color:var(--muted)}
+.pt li::before{content:"▹";position:absolute;left:0;color:var(--acc)}
+.cov{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cov h4{font-size:16px;margin-bottom:6px}.cov p{color:var(--muted);font-size:14px}
+.tab{padding:8px 10px}
+@media (max-width:1180px){.tab{font-size:12px;padding:7px 8px}}
+@media (max-width:960px){.explore,.myw,.cov{grid-template-columns:1fr 1fr}.disclose{grid-template-columns:1fr 1fr}.pt-grid{grid-template-columns:1fr}}
+@media (max-width:600px){.explore,.myw,.cov,.disclose{grid-template-columns:1fr}}
 footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:26px 22px;text-align:center;color:var(--dim);font-family:var(--mono);font-size:12.5px}
 
+@media (max-width:1100px){
+  .burger{display:block}
+  .tabs{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg2);border-bottom:1px solid var(--line);padding:10px 16px}
+  .tabs.open{display:flex}
+}
 @media (max-width:960px){
   .hero,.open-hero,.contact,.two{grid-template-columns:1fr}
   .three{grid-template-columns:1fr 1fr}
@@ -237,12 +265,14 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:26px
     <a class="brand" href="#home"><i class="dot"></i>danish<span class="u">@</span>abbas:~$</a>
     <button class="burger" id="burger" aria-label="Menu">menu</button>
     <div class="tabs" id="tabs">
-      <button class="tab" data-p="home"><span class="n">01</span>Home</button>
-      <button class="tab" data-p="experience"><span class="n">02</span>Experience</button>
-      <button class="tab" data-p="certifications"><span class="n">03</span>Certifications</button>
-      <button class="tab" data-p="writeups"><span class="n">04</span>Security Write-ups</button>
-      <button class="tab" data-p="open-to"><span class="n">05</span>Open To</button>
-      <button class="tab" data-p="contact"><span class="n">06</span>Contact</button>
+      <button class="tab" data-p="home">Home</button>
+      <button class="tab" data-p="about">About Me</button>
+      <button class="tab" data-p="certifications">Certifications</button>
+      <button class="tab" data-p="pentesting">Penetration Testing</button>
+      <button class="tab" data-p="research">Security Research</button>
+      <button class="tab" data-p="skills">Technical Skills</button>
+      <button class="tab" data-p="open-to">Open To</button>
+      <button class="tab" data-p="contact">Contact</button>
     </div>
   </nav>
 </header>
@@ -287,11 +317,38 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:26px
     <div class="card stat"><div class="num">1K</div><div class="lbl">EC-Council Hackers4Humanity elite testers</div></div>
   </div>
 
-  <div class="sec-h"><h3>About Me</h3><div class="ln"></div></div>
+  <div class="sec-h"><h3>Explore</h3><div class="ln"></div></div>
+  <div class="explore">
+    <a class="card ex" href="#about"><span class="ei">👤</span><b>About Me</b><small>Professional introduction &amp; experience</small></a>
+    <a class="card ex" href="#certifications"><span class="ei">🏅</span><b>Certifications</b><small>L|PT, C|PENT, C|EH, CISM &amp; more</small></a>
+    <a class="card ex" href="#pentesting"><span class="ei">🎯</span><b>Penetration Testing</b><small>Web, API, network &amp; Android projects</small></a>
+    <a class="card ex" href="#research"><span class="ei">🔬</span><b>Security Research</b><small>Write-ups &amp; responsible disclosure</small></a>
+    <a class="card ex" href="#skills"><span class="ei">🧰</span><b>Technical Skills</b><small>Tools, techniques &amp; languages</small></a>
+    <a class="card ex" href="#contact"><span class="ei">✉️</span><b>Contact</b><small>Send me a message directly</small></a>
+  </div>
+
+  <div class="sec-h"><h3>Methodology</h3><div class="ln"></div></div>
+  <div class="method">
+    <div class="step"><div class="no">01</div><b>Reconnaissance</b><small>Subdomains, OSINT, attack-surface mapping</small></div>
+    <div class="step"><div class="no">02</div><b>Enumeration</b><small>Endpoints, roles, parameters, tech stack</small></div>
+    <div class="step"><div class="no">03</div><b>Exploitation</b><small>Manual-first validation of real impact</small></div>
+    <div class="step"><div class="no">04</div><b>Post-Exploitation</b><small>Privilege escalation &amp; lateral movement</small></div>
+    <div class="step"><div class="no">05</div><b>Reporting</b><small>PoC, CVSS v3.1, fix advice &amp; retest</small></div>
+  </div>
+  <p class="note">All assessments follow responsible disclosure — testing only within authorised scope or controlled labs.</p>
+  <div class="quote">“Security is not a product, but a process.”<span>— Bruce Schneier</span></div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="page" id="about">
+  <div class="kicker">about --verbose</div>
+  <h2 class="title">About Me</h2>
+  <p class="lead">Penetration Tester · Application Security · Cybersecurity Analyst — BS Software Engineering.</p>
   <div class="two">
     <div class="card">
-      <p style="color:#c2cfdb">I'm a Cybersecurity Researcher and Penetration Tester based in Islamabad, Pakistan. I specialise in web application security testing, vulnerability assessment and bug bounty research, applying OWASP Top 10 methodology to identify and responsibly disclose security flaws in real-world applications.</p>
-      <p style="color:#c2cfdb;margin-top:12px">To work faster and go deeper, I build custom Python tooling that automates reconnaissance and streamlines testing workflows — so my time goes into the complex, high-impact bugs scanners miss.</p>
+      <p style="color:#c2cfdb">With 2+ years of hands-on offensive security experience, I test web applications, mobile apps and APIs across live production environments and public bug bounty programmes. My approach is manual-first: working primarily in Burp Suite, I dig into the flaws that matter most to attackers — broken access control, injection, authentication bypasses and business logic vulnerabilities.</p>
+      <p style="color:#c2cfdb;margin-top:12px">To work faster and go deeper, I build custom Python tooling that automates reconnaissance and streamlines testing workflows.</p>
+      <p style="color:#c2cfdb;margin-top:12px">My experience also extends to the defensive side. At Pakistan's Federal Board of Revenue (FBR), I carried out vulnerability assessments and SOC monitoring for critical national systems, which gives me a well-rounded view of how attacks unfold and how organisations detect and respond to them.</p>
       <div style="margin-top:16px" class="plats">
         <div class="plat"><b>▸</b> YesWeHack</div><div class="plat"><b>▸</b> Bugcrowd</div><div class="plat"><b>▸</b> HackTheBox</div><div class="plat"><b>▸</b> TryHackMe</div><div class="plat"><b>▸</b> PortSwigger</div>
       </div>
@@ -311,50 +368,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:26px
       </table>
     </div>
   </div>
-
-  <div class="sec-h"><h3>Skills &amp; Arsenal</h3><div class="ln"></div></div>
-  <div class="three">
-    <div class="card skill-card"><h4>⚔️ Offensive Security</h4>
-      <span class="chip g">Web App Pentesting</span><span class="chip g">Mobile App Pentesting</span><span class="chip g">API Security</span><span class="chip g">Network Pentesting</span><span class="chip">Source Code Review</span><span class="chip">Black / Grey-Box</span><span class="chip">Active Directory Attacks</span><span class="chip">Privilege Escalation</span><span class="chip">Lateral Movement</span><span class="chip">SSL Pinning Bypass</span><span class="chip">OSINT &amp; Recon</span><span class="chip">SAST / DAST</span></div>
-    <div class="card skill-card"><h4>🛡️ Defensive &amp; SOC</h4>
-      <span class="chip c">SIEM Alert Triage</span><span class="chip c">QRadar</span><span class="chip c">CrowdStrike</span><span class="chip">Log Analysis</span><span class="chip">IoC Analysis</span><span class="chip">Incident Response</span><span class="chip">MITRE ATT&amp;CK</span><span class="chip">Qualys VMDR</span><span class="chip">Digital Forensics</span><span class="chip">OT Security</span><span class="chip">LLM Security</span></div>
-    <div class="card skill-card"><h4>🧰 Tools</h4>
-      <span class="chip g">Burp Suite</span><span class="chip">Metasploit</span><span class="chip">Nmap</span><span class="chip">sqlmap</span><span class="chip">OWASP ZAP</span><span class="chip">MobSF</span><span class="chip">Frida / Objection</span><span class="chip">JADX</span><span class="chip">Apktool</span><span class="chip">Ghidra</span><span class="chip">BloodHound</span><span class="chip">Impacket</span><span class="chip">Hashcat</span><span class="chip">Nessus</span><span class="chip">OpenVAS</span><span class="chip">Wireshark</span><span class="chip">tcpdump</span><span class="chip">Autopsy</span><span class="chip">Volatility</span></div>
-    <div class="card skill-card"><h4>💻 Languages</h4>
-      <span class="chip g">Python (Advanced)</span><span class="chip">Bash</span><span class="chip">JavaScript</span><span class="chip">PHP (Laravel)</span><span class="chip">SQL</span><span class="chip">HTML5</span></div>
-    <div class="card skill-card"><h4>🐧 Platforms</h4>
-      <span class="chip">Kali Linux</span><span class="chip">Ubuntu</span><span class="chip">BlackArch</span><span class="chip">Windows Server</span><span class="chip">Docker</span></div>
-    <div class="card skill-card"><h4>📐 Standards</h4>
-      <span class="chip c">OWASP Top 10</span><span class="chip c">API Top 10</span><span class="chip c">Mobile Top 10</span><span class="chip">OWASP WSTG</span><span class="chip">CVSS v3.1</span><span class="chip">Responsible Disclosure</span><span class="chip">Technical Report Writing</span></div>
-  </div>
-
-  <div class="sec-h"><h3>Featured Projects</h3><div class="ln"></div></div>
-  <div class="three">
-    <div class="card proj"><div class="ic">🏰</div><h4>Active Directory Attack Lab</h4><p>Built a Windows AD network (DC, member servers, Linux hosts) and attacked it end to end: Kerberoasting, AS-REP Roasting, credential dumping, pass-the-hash and escalation to Domain Admin — every path mapped to MITRE ATT&amp;CK.</p><span class="chip">BloodHound</span><span class="chip">Impacket</span><span class="chip">ATT&amp;CK</span></div>
-    <div class="card proj"><div class="ic">📱</div><h4>Mobile Banking App Pentest</h4><p>Black-box assessment of a mobile banking app with Burp Suite and MobSF. Bypassed SSL pinning to test server-side authorisation directly; findings reported against OWASP Mobile Top 10 with severity and fixes.</p><span class="chip">Frida</span><span class="chip">MobSF</span><span class="chip">Mobile Top 10</span></div>
-    <div class="card proj"><div class="ic">🐍</div><h4>Python Recon &amp; Enumeration Tooling</h4><p>Custom offensive tooling that chains Nmap, subdomain enumeration and HTTP probing to automate reconnaissance and enumeration — cutting repetitive scanning so effort goes to complex attack vectors.</p><span class="chip">Python</span><span class="chip">Automation</span><span class="chip">Recon</span></div>
-    <div class="card proj"><div class="ic">🎣</div><h4>Phishing URL Detection — ML</h4><p>Machine learning model detecting phishing URLs from engineered features (URL length, domain entropy, suspicious tokens); multiple classifiers evaluated with precision, recall and F1.</p><span class="chip">Scikit-Learn</span><span class="chip">Feature Engineering</span></div>
-    <div class="card proj"><div class="ic">🏥</div><h4>Medical Services Web App</h4><p>Final-year project in PHP Laravel, MySQL and JavaScript, secure by design: role-based access, HTTPS, server-side validation, parameterised queries and output encoding.</p><span class="chip">Laravel</span><span class="chip">Secure SDLC</span></div>
-    <div class="card proj"><div class="ic">📝</div><h4>Security Research Write-ups</h4><p>Proof-of-concept write-ups on IDOR, stored XSS, JWT “none” algorithm bypass, error-based SQLi and reflected XSS — documented with root cause and remediation.</p><a href="https://github.com/DanishAbbas72/security-research" target="_blank" rel="noopener">security-research ↗</a></div>
-  </div>
-
-  <div class="sec-h"><h3>Methodology</h3><div class="ln"></div></div>
-  <div class="method">
-    <div class="step"><div class="no">01</div><b>Reconnaissance</b><small>Subdomains, OSINT, attack-surface mapping</small></div>
-    <div class="step"><div class="no">02</div><b>Enumeration</b><small>Endpoints, roles, parameters, tech stack</small></div>
-    <div class="step"><div class="no">03</div><b>Exploitation</b><small>Manual-first validation of real impact</small></div>
-    <div class="step"><div class="no">04</div><b>Post-Exploitation</b><small>Privilege escalation &amp; lateral movement</small></div>
-    <div class="step"><div class="no">05</div><b>Reporting</b><small>PoC, CVSS v3.1, fix advice &amp; retest</small></div>
-  </div>
-  <p class="note">All assessments follow responsible disclosure — testing only within authorised scope or controlled labs.</p>
-  <div class="quote">“Security is not a product, but a process.”<span>— Bruce Schneier</span></div>
-</section>
-
-<!-- ================= EXPERIENCE ================= -->
-<section class="page" id="experience">
-  <div class="kicker">career.log</div>
-  <h2 class="title">Experience</h2>
-  <p class="lead">From public bug bounty programmes to protecting national systems and delivering client penetration tests.</p>
+  <div class="sec-h"><h3>Professional Experience</h3><div class="ln"></div></div>
   <div class="timeline">
     <div class="tl card">
       <div class="head"><div><h4>Penetration Tester</h4><div class="org">Dependibot · Islamabad, Pakistan</div></div><span class="when now">Nov 2026 — Present</span></div>
@@ -417,12 +431,67 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:26px
 </section>
 
 <!-- ================= WRITEUPS ================= -->
-<section class="page" id="writeups">
-  <div class="kicker">hacktivity --disclosed</div>
-  <h2 class="title">Security Write-ups</h2>
-  <p class="lead">Six publicly disclosed HackerOne reports I study as reference cases — each a different vulnerability class, with my breakdown of the attack chain, impact and the lesson for testers. All credit belongs to the original researchers.</p>
+<section class="page" id="research">
+  <div class="kicker">research --responsible-disclosure</div>
+  <h2 class="title">Security Research</h2>
+  <p class="lead">Vulnerability research, proof-of-concept write-ups and responsible disclosure. Every finding is tested only within authorised bug bounty scope or controlled lab environments, and published without sensitive data.</p>
+  <div class="disclose">
+    <div class="card"><b>01 · Discover</b><small>Manual testing within programme scope</small></div>
+    <div class="card"><b>02 · Validate</b><small>Confirm real impact with a minimal PoC</small></div>
+    <div class="card"><b>03 · Report</b><small>Root cause, CVSS v3.1, OWASP mapping, fix</small></div>
+    <div class="card"><b>04 · Retest</b><small>Verify remediation before disclosure</small></div>
+  </div>
+  <div class="sec-h"><h3>My Vulnerability Write-ups</h3><div class="ln"></div><a href="https://github.com/DanishAbbas72/security-research" target="_blank" rel="noopener" class="btn" style="padding:7px 12px;font-size:12.5px">View repository ↗</a></div>
+  <div class="myw" id="myWu"></div>
+  <div class="sec-h"><h3>Studied HackerOne Disclosures</h3><div class="ln"></div></div>
+  <p class="lead" style="margin-bottom:18px">Six publicly disclosed HackerOne reports I study as reference cases — each a different vulnerability class, with my breakdown of the attack chain, impact and lessons. All credit belongs to the original researchers.</p>
   <div class="wu-grid" id="wuGrid"></div>
   <p class="note">Summaries are my own analysis of publicly disclosed reports. Follow the links to read each researcher's original report on HackerOne.</p>
+</section>
+
+<!-- ================= PENTESTING ================= -->
+<section class="page" id="pentesting">
+  <div class="kicker">engagements --scope=authorised</div>
+  <h2 class="title">Penetration Testing</h2>
+  <p class="lead">Hands-on projects and assessments across web applications, APIs, networks and Android — tested manual-first and reported with PoC evidence, CVSS ratings and remediation.</p>
+  <div class="filters" id="ptFilters">
+    <button class="fbtn on" data-f="all">All</button>
+    <button class="fbtn" data-f="web">🌐 Web</button>
+    <button class="fbtn" data-f="api">🔌 API</button>
+    <button class="fbtn" data-f="net">🖧 Network</button>
+    <button class="fbtn" data-f="android">🤖 Android</button>
+  </div>
+  <div class="pt-grid" id="ptGrid"></div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section class="page" id="skills">
+  <div class="kicker">skills --list</div>
+  <h2 class="title">Technical Skills</h2>
+  <p class="lead">The techniques, tools and standards I use day to day — from source code review and black-box testing to SOC triage and forensics.</p>
+    <div class="three">
+    <div class="card skill-card"><h4>⚔️ Offensive Security</h4>
+      <span class="chip g">Web App Pentesting</span><span class="chip g">Mobile App Pentesting</span><span class="chip g">API Security</span><span class="chip g">Network Pentesting</span><span class="chip">Source Code Review</span><span class="chip">Black / Grey-Box</span><span class="chip">Active Directory Attacks</span><span class="chip">Privilege Escalation</span><span class="chip">Lateral Movement</span><span class="chip">SSL Pinning Bypass</span><span class="chip">OSINT &amp; Recon</span><span class="chip">SAST / DAST</span></div>
+    <div class="card skill-card"><h4>🛡️ Defensive &amp; SOC</h4>
+      <span class="chip c">SIEM Alert Triage</span><span class="chip c">QRadar</span><span class="chip c">CrowdStrike</span><span class="chip">Log Analysis</span><span class="chip">IoC Analysis</span><span class="chip">Incident Response</span><span class="chip">MITRE ATT&amp;CK</span><span class="chip">Qualys VMDR</span><span class="chip">Digital Forensics</span><span class="chip">OT Security</span><span class="chip">LLM Security</span></div>
+    <div class="card skill-card"><h4>🧰 Tools</h4>
+      <span class="chip g">Burp Suite</span><span class="chip">Metasploit</span><span class="chip">Nmap</span><span class="chip">sqlmap</span><span class="chip">OWASP ZAP</span><span class="chip">MobSF</span><span class="chip">Frida / Objection</span><span class="chip">JADX</span><span class="chip">Apktool</span><span class="chip">Ghidra</span><span class="chip">BloodHound</span><span class="chip">Impacket</span><span class="chip">Hashcat</span><span class="chip">Nessus</span><span class="chip">OpenVAS</span><span class="chip">Wireshark</span><span class="chip">tcpdump</span><span class="chip">Autopsy</span><span class="chip">Volatility</span></div>
+    <div class="card skill-card"><h4>💻 Languages</h4>
+      <span class="chip g">Python (Advanced)</span><span class="chip">Bash</span><span class="chip">JavaScript</span><span class="chip">PHP (Laravel)</span><span class="chip">SQL</span><span class="chip">HTML5</span></div>
+    <div class="card skill-card"><h4>🐧 Platforms</h4>
+      <span class="chip">Kali Linux</span><span class="chip">Ubuntu</span><span class="chip">BlackArch</span><span class="chip">Windows Server</span><span class="chip">Docker</span></div>
+    <div class="card skill-card"><h4>📐 Standards</h4>
+      <span class="chip c">OWASP Top 10</span><span class="chip c">API Top 10</span><span class="chip c">Mobile Top 10</span><span class="chip">OWASP WSTG</span><span class="chip">CVSS v3.1</span><span class="chip">Responsible Disclosure</span><span class="chip">Technical Report Writing</span></div>
+  </div>
+  <div class="sec-h"><h3>Testing Coverage</h3><div class="ln"></div></div>
+  <div class="cov">
+    <div class="card"><h4>🌐 Web Applications</h4><p>OWASP Top 10 · WSTG · access control · injection · auth &amp; session · business logic</p></div>
+    <div class="card"><h4>🔌 APIs</h4><p>OWASP API Top 10 · BOLA/IDOR · JWT flaws · mass assignment · rate limiting</p></div>
+    <div class="card"><h4>🤖 Mobile / Android</h4><p>OWASP Mobile Top 10 · SSL pinning bypass · Frida/Objection · static analysis (JADX, Apktool, MobSF)</p></div>
+    <div class="card"><h4>🖧 Network &amp; AD</h4><p>Nmap · Kerberoasting · AS-REP roasting · pass-the-hash · BloodHound · privilege escalation &amp; lateral movement</p></div>
+    <div class="card"><h4>🧪 Source Code &amp; SAST/DAST</h4><p>Source code security review combined with automated SAST/DAST — every finding validated by hand</p></div>
+    <div class="card"><h4>🛡️ Detection &amp; Response</h4><p>SIEM triage (QRadar), CrowdStrike, log &amp; IoC analysis, MITRE ATT&amp;CK mapping, forensics</p></div>
+  </div>
 </section>
 
 <!-- ================= OPEN TO ================= -->
@@ -517,7 +586,7 @@ const CERTS=[
  {a:"L|PT (Master)",n:"Licensed Penetration Tester (Master)",i:"EC-Council",d:"17 Aug 2026",id:"ECC8695123740",f:"LPT Licensed Penetration Tester.pdf",c:"off",star:1},
  {a:"C|PENT",n:"Certified Penetration Testing Professional",i:"EC-Council",d:"17 Aug 2026",id:"ECC5674930128",f:"CPENT Certified Penetration Testing Professional.pdf",c:"off",star:1},
  {a:"CISM",n:"Certified Information Security Manager",i:"ISACA",d:"24 Nov 2026",id:"2616572",f:"CISM Certified Information Security Manager.pdf",c:"mgmt",star:1},
- {a:"C|EH",n:"Certified Ethical Hacker",i:"EC-Council",d:"23 Aug 2026",id:"ECC5172809463",f:"CEH Certified Ethical Hacking.pdf",c:"off"},
+ {a:"C|EH (Theory)",n:"Certified Ethical Hacker — Theory Exam",i:"EC-Council",d:"23 Aug 2026",id:"ECC5172809463",f:"CEH Certified Ethical Hacking.pdf",c:"off"},
  {a:"C|HFI",n:"Computer Hacking Forensic Investigator",i:"EC-Council",d:"12 Sep 2026",id:"ECC1329578460",f:"CHFI Computer Hacking Forensic Investigator.pdf",c:"def"},
  {a:"eCPPT",n:"Certified Professional Penetration Tester",i:"INE Security",d:"15 May 2026",id:"192420185",f:"eCPPT Certified Professional Penetration Tester.pdf",c:"off"},
  {a:"eJPT",n:"Junior Penetration Tester",i:"INE Security",d:"3 Jan 2026",id:"170815480",f:"eJPT Junior Penetration Tester.pdf",c:"off"},
@@ -589,7 +658,7 @@ grid.innerHTML=CERTS.map((c,k)=>`<div class="card cert" data-c="${c.c}" data-k="
   <div class="thumb"><canvas data-f="certs/${encodeURIComponent(c.f)}"></canvas><span class="ld">loading…</span>${c.star?'<span class="badge">★ FEATURED</span>':''}</div>
   <div class="info"><div class="abbr">${c.a}</div><h4>${c.n}</h4><div class="iss">${c.i}</div>
   <div class="meta"><span>${c.d}</span><span>${c.id?'ID '+c.id:(c.v?'verifiable':'')}</span></div></div></div>`).join('');
-document.querySelectorAll('.fbtn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.fbtn').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+document.querySelectorAll('#filters .fbtn').forEach(b=>b.onclick=()=>{document.querySelectorAll('#filters .fbtn').forEach(x=>x.classList.remove('on'));b.classList.add('on');
   grid.querySelectorAll('.cert').forEach(e=>e.style.display=(b.dataset.f==='all'||e.dataset.c===b.dataset.f)?'':'none')});
 let pdfReady=false,rendered=false;
 function initPdf(){if(pdfReady||!window.pdfjsLib)return !!window.pdfjsLib;pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';pdfReady=true;return true}
@@ -618,6 +687,46 @@ document.getElementById('wuGrid').innerHTML=WU.map(w=>`<div class="card wu">
  <details><summary>impact · fix · lessons</summary>
   <div class="blk"><b>Impact</b><p>${w.i}</p></div><div class="blk"><b>Remediation</b><p>${w.f}</p></div><div class="blk"><b>Takeaway for testers</b><p>${w.l}</p></div></details>
  <div class="foot"><span class="chip c">${w.p}</span><a class="btn" href="https://hackerone.com/reports/${w.id}" target="_blank" rel="noopener">Read on HackerOne ↗</a></div></div>`).join('');
+
+const MYW=[
+ ["01","IDOR — Unauthorized Access to User Profile Data","high","Access Control","7.5","01-idor-user-data-exposure.md"],
+ ["02","Stored XSS — Persistent Injection via Profile Bio Field","high","Injection","6.8","02-stored-xss-profile-bio.md"],
+ ["03","Broken Authentication — JWT None Algorithm Bypass","crit","Authentication","9.1","03-broken-auth-jwt-none-algorithm.md"],
+ ["04","SQL Injection — Error-Based SQLi in Search Functionality","crit","Injection","9.8","04-sql-injection-error-based-search.md"],
+ ["05","Reflected XSS — Script Injection via URL Parameter","med","Injection","6.1","05-reflected-xss-search-parameter.md"],
+ ["06","SSRF — AWS Metadata Service Exposure","high","SSRF","8.6","06-ssrf-aws-metadata-exposure.md"],
+ ["07","Broken Access Control — Privilege Escalation via Mass Assignment","crit","Access Control","9.1","07-broken-access-control-privilege-escalation.md"],
+ ["08","Open Redirect — Unvalidated Redirect Enables Phishing","med","Redirect","6.1","08-open-redirect-phishing-chain.md"],
+ ["09","XXE Injection — Local File Disclosure via File Upload","high","Injection","7.5","09-xxe-local-file-disclosure.md"],
+ ["10","CSRF — Account Email Takeover","high","CSRF","7.1","10-csrf-account-email-takeover.md"],
+ ["11","Subdomain Takeover — Dangling CNAME on GitHub Pages","high","Recon","7.5","11-subdomain-takeover-dangling-cname.md"],
+ ["12","Insecure File Upload — Remote Code Execution via PHP Shell","crit","File Upload / RCE","9.8","12-insecure-file-upload-rce.md"]];
+const SEVL={crit:"CRITICAL",high:"HIGH",med:"MEDIUM"};
+document.getElementById('myWu').innerHTML=MYW.map(w=>`<a class="card mw" href="https://github.com/DanishAbbas72/security-research/blob/main/${w[5]}" target="_blank" rel="noopener">
+ <div class="r"><span>#${w[0]} · CVSS ${w[4]}</span><span class="sev ${w[2]}">${SEVL[w[2]]}</span></div><b>${w[1]}</b><small>${w[3]} · read write-up ↗</small></a>`).join('');
+const PT=[
+ {c:"web",t:"Web Application VAPT — Bug Bounty",tag:"WEB · YesWeHack · 2024–2026",p:"Manual-first testing of live production web applications in public bug bounty programmes, focused on the flaws automated scanners miss.",
+  l:["Reported critical, high and medium bugs incl. RCE, IDOR, stored & reflected XSS, SQLi and auth bypass","Burp Suite-driven testing of access control, session handling and business logic","Reports with root cause, reproduction steps, impact, CVSS v3.1 and OWASP Top 10 mapping"],k:["Burp Suite","OWASP Top 10","CVSS v3.1"]},
+ {c:"web",t:"Client Source Code & Web Assessments",tag:"WEB · Dependibot · 2026–Present",p:"Security assessments of source code, web apps and servers combining SAST and DAST with manual verification so only confirmed issues reach the client.",
+  l:["SAST + DAST pipeline with hand-validated findings","PoC evidence, CVSS ratings and clear remediation advice","Retesting after developer fixes"],k:["SAST","DAST","Code Review"]},
+ {c:"web",t:"Insecure File Upload → RCE & XXE Research",tag:"WEB · Lab research",p:"Exploitation of unrestricted file upload to a PHP web shell and XXE-based local file disclosure in upload parsers, documented with remediation.",
+  l:["File upload bypass to remote code execution (CVSS 9.8)","XXE local file disclosure via uploaded XML","Hardening guidance: allow-lists, content validation, disabled external entities"],k:["RCE","XXE","PHP"],u:"https://github.com/DanishAbbas72/security-research"},
+ {c:"api",t:"API Security Testing — OWASP API Top 10",tag:"API · Dependibot & bug bounty",p:"Testing REST APIs for broken object-level authorisation, authentication weaknesses and logic flaws using the OWASP API Security Top 10 as baseline.",
+  l:["JWT 'none' algorithm bypass leading to authentication bypass (CVSS 9.1)","Privilege escalation via mass assignment (CVSS 9.1)","IDOR / BOLA exposing other users' profile data"],k:["JWT","BOLA/IDOR","Mass Assignment"],u:"https://github.com/DanishAbbas72/security-research"},
+ {c:"api",t:"SSRF — Cloud Metadata Exposure",tag:"API · Lab research",p:"Server-side request forgery in a URL-fetching endpoint pivoted to the AWS instance metadata service to expose cloud credentials.",
+  l:["Internal request forgery to 169.254.169.254","Impact analysis: IAM credential exposure","Fixes: allow-lists, IMDSv2, egress filtering"],k:["SSRF","AWS","IMDS"],u:"https://github.com/DanishAbbas72/security-research"},
+ {c:"net",t:"Active Directory Attack Lab",tag:"NETWORK · Internal attack simulation",p:"Built a Windows AD network (domain controller, member servers, Linux hosts) and attacked it end to end, mapping every attack path to MITRE ATT&CK.",
+  l:["Kerberoasting and AS-REP Roasting","Credential dumping and pass-the-hash","Escalation to Domain Admin; lateral movement documented"],k:["BloodHound","Impacket","MITRE ATT&CK"]},
+ {c:"net",t:"NetRecon — Port Scanner & Service Fingerprinter",tag:"NETWORK · Open-source tool",p:"Python port scanner with service fingerprinting, banner grabbing, version detection and per-port risk ratings — zero dependencies.",
+  l:["Multi-threaded scanning across all 65,535 ports","FIN / NULL / XMAS / ACK scans, source-port spoofing, fragmentation","IDS evasion via randomised order and scan delays"],k:["Python","Nmap-style","Firewall Evasion"],u:"https://github.com/DanishAbbas72/NetRecon"},
+ {c:"net",t:"SubPecordonion — Recon Automation",tag:"NETWORK · Open-source tool",p:"Modular Python recon utility that maps an attack surface in one run: subdomains, live hosts, top ports and spidered endpoints.",
+  l:["Multi-engine subdomain enumeration","Live host detection and top-100 port scan","Katana spidering for hidden and parameterised URLs"],k:["Python","Recon","Katana"],u:"https://github.com/DanishAbbas72/SubPecordonion"},
+ {c:"android",t:"Mobile Banking App — Black-Box Pentest",tag:"ANDROID · Black-box assessment",p:"Tested an Android banking application with no inside knowledge. After bypassing SSL pinning, server-side permission checks could be tested directly.",
+  l:["SSL pinning bypass with Frida / Objection","Static analysis with MobSF, JADX and Apktool","Findings reported against OWASP Mobile Top 10 with severity and fixes"],k:["Frida","MobSF","Mobile Top 10"]}
+];
+const ptG=document.getElementById('ptGrid');
+ptG.innerHTML=PT.map(x=>`<div class="card pt" data-c="${x.c}"><div class="tag">${x.tag}</div><h4>${x.t}</h4><p>${x.p}</p><ul>${x.l.map(i=>`<li>${i}</li>`).join('')}</ul><div>${x.k.map(k=>`<span class="chip g">${k}</span>`).join('')}${x.u?` <a href="${x.u}" target="_blank" rel="noopener" style="font-family:var(--mono);font-size:13px;margin-left:6px">source ↗</a>`:''}</div></div>`).join('');
+document.querySelectorAll('#ptFilters .fbtn').forEach(b=>b.onclick=()=>{document.querySelectorAll('#ptFilters .fbtn').forEach(x=>x.classList.remove('on'));b.classList.add('on');ptG.querySelectorAll('.pt').forEach(e=>e.style.display=(b.dataset.f==='all'||e.dataset.c===b.dataset.f)?'':'none')});
 /* ---------- contact form ---------- */
 document.getElementById('cform').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=document.getElementById('fmsg'),b=document.getElementById('sbtn');
   b.disabled=true;b.textContent='Sending…';m.className='fmsg';m.textContent='';

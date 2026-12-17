@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Danish Abbas | Penetration Tester &amp; Application Security</title>
+<meta name="description" content="Danish Abbas — Penetration Tester, Application Security and Cybersecurity Analyst based in Islamabad, Pakistan. LPT (Master), CPENT, CISM, CEH, CHFI, eCPPT, eJPT.">
+<meta property="og:title" content="Danish Abbas | Penetration Tester">
+<meta property="og:description" content="Offensive security portfolio: experience, certifications, security write-ups and contact.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230a0f14'/><path d='M32 10l18 7v13c0 12-8 20-18 24-10-4-18-12-18-24V17z' fill='none' stroke='%2339ff9f' stroke-width='4'/><path d='M25 32l5 5 10-11' fill='none' stroke='%2339ff9f' stroke-width='4' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b10; --bg2:#0b1118; --panel:#0e161f; --panel2:#121c27; --line:#1c2a38; --line2:#24374a;
+  --text:#d8e3ee; --muted:#8597a9; --dim:#5c6f82;
+  --acc:#39ff9f; --acc2:#22d3ee; --warn:#ffb347; --crit:#ff4d6d; --high:#ff8a3d; --med:#ffd166;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace; --sans:'Space Grotesk',system-ui,sans-serif;
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;min-height:100vh;overflow-x:hidden}
+a{color:var(--acc2);text-decoration:none}
+a:hover{text-decoration:underline}
+::selection{background:var(--acc);color:#000}
+#matrix{position:fixed;inset:0;z-index:0;opacity:.13;pointer-events:none}
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 0%,#000 10%,transparent 70%);opacity:.35}
+.glow{position:fixed;width:720px;height:720px;border-radius:50%;filter:blur(120px);opacity:.10;z-index:0;pointer-events:none}
+.glow.a{background:var(--acc);top:-300px;left:-200px}.glow.b{background:var(--acc2);bottom:-320px;right:-220px}
+
+/* NAV */
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(7,11,16,.78);border-bottom:1px solid var(--line)}
+.nav{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:12px 22px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-weight:700;color:var(--text);white-space:nowrap}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc);animation:pulse 2s infinite}
+.brand span.u{color:var(--acc)}
+@keyframes pulse{50%{opacity:.35}}
+.tabs{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.tab{font-family:var(--mono);font-size:13px;color:var(--muted);padding:8px 13px;border-radius:9px;border:1px solid transparent;cursor:pointer;background:none;transition:.2s}
+.tab:hover{color:var(--text);background:var(--panel)}
+.tab.active{color:var(--acc);border-color:var(--line2);background:var(--panel)}
+.tab .n{color:var(--dim);margin-right:4px}
+.burger{display:none;margin-left:auto;background:none;border:1px solid var(--line2);color:var(--text);border-radius:8px;padding:6px 10px;font-family:var(--mono);cursor:pointer}
+
+main{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:34px 22px 80px}
+section.page{display:none;animation:fade .45s ease;scroll-margin-top:200px}
+section.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.kicker{font-family:var(--mono);color:var(--acc);font-size:13px;letter-spacing:.08em;margin-bottom:10px}
+.kicker::before{content:"// "}
+h1,h2,h3{line-height:1.15}
+h2.title{font-size:clamp(28px,4vw,42px);margin-bottom:10px}
+.lead{color:var(--muted);max-width:760px;margin-bottom:30px}
+.card{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:22px;position:relative}
+.card:hover{border-color:var(--line2)}
+.chip{display:inline-block;font-family:var(--mono);font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);background:rgba(255,255,255,.02);margin:3px 4px 3px 0}
+.chip.g{color:var(--acc);border-color:rgba(57,255,159,.35);background:rgba(57,255,159,.06)}
+.chip.c{color:var(--acc2);border-color:rgba(34,211,238,.35);background:rgba(34,211,238,.06)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:14px;padding:11px 18px;border-radius:10px;border:1px solid var(--line2);color:var(--text);background:var(--panel);cursor:pointer;transition:.2s}
+.btn:hover{text-decoration:none;border-color:var(--acc);color:var(--acc);transform:translateY(-1px)}
+.btn.p{background:var(--acc);color:#04140c;border-color:var(--acc);font-weight:700}
+.btn.p:hover{background:#6bffb8;color:#04140c;box-shadow:0 0 24px rgba(57,255,159,.35)}
+
+/* HOME */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center;padding:20px 0 40px}
+.hero h1{font-size:clamp(40px,6.4vw,74px);letter-spacing:-.02em;margin:6px 0 10px}
+.hero h1 .g{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.typed{font-family:var(--mono);font-size:clamp(15px,2vw,19px);color:var(--acc2);min-height:30px}
+.typed::after{content:"▋";color:var(--acc);animation:pulse 1s steps(1) infinite;margin-left:2px}
+.hero p.sum{color:var(--muted);margin:18px 0 24px;max-width:620px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.loc{font-family:var(--mono);font-size:13px;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap;margin-top:22px}
+.loc b{color:var(--text);font-weight:500}
+.term{background:#05080c;border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(57,255,159,.05)}
+.term .bar{display:flex;gap:7px;align-items:center;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--line)}
+.term .bar i{width:11px;height:11px;border-radius:50%;display:block}
+.term .bar i:nth-child(1){background:#ff5f57}.term .bar i:nth-child(2){background:#febc2e}.term .bar i:nth-child(3){background:#28c840}
+.term .bar span{margin-left:8px;font-family:var(--mono);font-size:12px;color:var(--dim)}
+.term pre{font-family:var(--mono);font-size:13px;padding:18px;line-height:1.75;white-space:pre-wrap;color:var(--text)}
+.term .k{color:var(--acc)}.term .v{color:var(--acc2)}.term .c{color:var(--dim)}.term .w{color:var(--warn)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:10px 0 44px}
+.stat{padding:20px}
+.stat .num{font-family:var(--mono);font-size:34px;font-weight:700;color:var(--acc)}
+.stat .lbl{color:var(--muted);font-size:14px}
+.sec-h{display:flex;align-items:baseline;gap:14px;margin:46px 0 18px}
+.sec-h h3{font-size:24px}
+.sec-h .ln{flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.vt{width:100%;border-collapse:collapse;font-size:14px}
+.vt th,.vt td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line)}
+.vt th{font-family:var(--mono);font-size:12px;color:var(--dim);font-weight:500;text-transform:uppercase;letter-spacing:.06em}
+.vt td:last-child{color:var(--muted);font-family:var(--mono);font-size:12.5px}
+.skill-card h4{font-family:var(--mono);font-size:14px;color:var(--acc2);margin-bottom:12px;display:flex;gap:8px;align-items:center}
+.proj h4{font-size:18px;margin-bottom:6px}
+.proj p{color:var(--muted);font-size:14.5px;margin-bottom:12px}
+.proj .ic{font-size:22px;margin-bottom:10px}
+.method{display:flex;gap:0;flex-wrap:wrap;margin-top:6px}
+.step{flex:1;min-width:150px;padding:18px 16px;border:1px solid var(--line);background:var(--panel);position:relative}
+.step:first-child{border-radius:var(--r) 0 0 var(--r)}.step:last-child{border-radius:0 var(--r) var(--r) 0}
+.step .no{font-family:var(--mono);color:var(--acc);font-size:12px}
+.step b{display:block;margin:4px 0}
+.step small{color:var(--muted);font-size:12.5px;display:block;line-height:1.45}
+.quote{margin-top:46px;text-align:center;color:var(--muted);font-style:italic;font-size:18px}
+.quote span{display:block;font-family:var(--mono);font-style:normal;font-size:13px;color:var(--dim);margin-top:6px}
+.plats{display:flex;flex-wrap:wrap;gap:10px}
+.plat{font-family:var(--mono);font-size:13px;padding:10px 14px;border:1px solid var(--line2);border-radius:10px;background:var(--panel)}
+.plat b{color:var(--acc)}
+
+/* EXPERIENCE */
+.timeline{position:relative;margin-left:10px;padding-left:34px;border-left:2px solid var(--line2)}
+.tl{position:relative;margin-bottom:26px}
+.tl::before{content:"";position:absolute;left:-43px;top:26px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--acc);box-shadow:0 0 14px rgba(57,255,159,.5)}
+.tl.past::before{border-color:var(--acc2);box-shadow:none}
+.tl .head{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-start;margin-bottom:10px}
+.tl h4{font-size:20px}
+.tl .org{color:var(--acc2);font-family:var(--mono);font-size:14px}
+.tl .when{font-family:var(--mono);font-size:12.5px;color:var(--muted);border:1px solid var(--line2);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.tl .when.now{color:var(--acc);border-color:rgba(57,255,159,.4)}
+.tl ul{list-style:none;margin-top:6px}
+.tl li{position:relative;padding-left:22px;margin:7px 0;color:#c2cfdb;font-size:15px}
+.tl li::before{content:"▹";position:absolute;left:0;color:var(--acc)}
+.award{display:flex;gap:16px;align-items:flex-start}
+.award .medal{font-size:30px;line-height:1}
+.award h4{font-size:17px;margin-bottom:2px}
+.award .m{font-family:var(--mono);font-size:12.5px;color:var(--acc2);margin-bottom:8px}
+.award p{color:var(--muted);font-size:14.5px}
+
+/* CERTS */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.fbtn{font-family:var(--mono);font-size:13px;padding:7px 14px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);color:var(--muted);cursor:pointer}
+.fbtn.on{color:#04140c;background:var(--acc);border-color:var(--acc);font-weight:700}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.cert{padding:0;overflow:hidden;cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s;display:flex;flex-direction:column}
+.cert:hover{transform:translateY(-4px);border-color:rgba(57,255,159,.45);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.cert .thumb{aspect-ratio:1.38;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.cert .thumb canvas{width:100%;height:100%;object-fit:contain;display:block}
+.cert .thumb .ld{font-family:var(--mono);font-size:12px;color:#556}
+.cert .badge{position:absolute;top:10px;left:10px;font-family:var(--mono);font-size:11px;font-weight:700;padding:4px 9px;border-radius:6px;background:rgba(7,11,16,.85);color:var(--acc);border:1px solid rgba(57,255,159,.4)}
+.cert .info{padding:16px 18px 18px;flex:1;display:flex;flex-direction:column}
+.cert .abbr{font-family:var(--mono);font-size:13px;color:var(--acc)}
+.cert h4{font-size:16px;margin:3px 0 6px;line-height:1.3}
+.cert .iss{color:var(--muted);font-size:13.5px}
+.cert .meta{margin-top:auto;padding-top:12px;font-family:var(--mono);font-size:11.5px;color:var(--dim);display:flex;justify-content:space-between;gap:8px}
+.modal{position:fixed;inset:0;z-index:100;background:rgba(3,6,9,.88);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:24px}
+.modal.open{display:flex}
+.modal .box{background:var(--panel);border:1px solid var(--line2);border-radius:var(--r);max-width:1000px;width:100%;max-height:92vh;display:flex;flex-direction:column;overflow:hidden}
+.modal .mh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.modal .mh b{font-size:15px}
+.modal .mb{overflow:auto;background:#fff;display:flex;justify-content:center}
+.modal .mb canvas{max-width:100%;height:auto}
+.modal .mf{display:flex;gap:10px;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.x{background:none;border:1px solid var(--line2);color:var(--text);border-radius:8px;padding:4px 10px;cursor:pointer;font-family:var(--mono)}
+
+/* WRITEUPS */
+.wu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.wu{display:flex;flex-direction:column}
+.wu .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.sev{font-family:var(--mono);font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:6px;letter-spacing:.05em}
+.sev.crit{background:rgba(255,77,109,.12);color:var(--crit);border:1px solid rgba(255,77,109,.4)}
+.sev.high{background:rgba(255,138,61,.12);color:var(--high);border:1px solid rgba(255,138,61,.4)}
+.bounty{font-family:var(--mono);font-size:13px;color:var(--acc)}
+.wu .cls{font-family:var(--mono);font-size:12px;color:var(--acc2);margin-bottom:4px}
+.wu h4{font-size:18px;margin-bottom:8px;line-height:1.3}
+.wu .prog{font-size:13px;color:var(--dim);font-family:var(--mono);margin-bottom:12px}
+.wu details{margin-top:4px;border-top:1px dashed var(--line2);padding-top:10px}
+.wu summary{cursor:pointer;font-family:var(--mono);font-size:13px;color:var(--muted);list-style:none}
+.wu summary::-webkit-details-marker{display:none}
+.wu summary::before{content:"+ ";color:var(--acc)}
+.wu details[open] summary::before{content:"− "}
+.wu .blk{margin-top:10px}
+.wu .blk b{font-family:var(--mono);font-size:12px;color:var(--acc);text-transform:uppercase;letter-spacing:.06em}
+.wu .blk p{color:#c2cfdb;font-size:14.5px;margin-top:2px}
+.wu .foot{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.note{font-size:13px;color:var(--dim);margin-top:24px;font-family:var(--mono)}
+
+/* OPEN TO */
+.open-hero{display:grid;grid-template-columns:1.2fr .8fr;gap:22px}
+.status{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:13px;color:var(--acc);border:1px solid rgba(57,255,159,.4);background:rgba(57,255,159,.06);padding:7px 14px;border-radius:999px;margin-bottom:16px}
+.status i{width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc);animation:pulse 1.6s infinite}
+.opp{display:flex;gap:18px}
+.opp .ic{flex:none;width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;background:rgba(57,255,159,.08);border:1px solid rgba(57,255,159,.3)}
+.opp.b .ic{background:rgba(34,211,238,.08);border-color:rgba(34,211,238,.3)}
+.opp h4{font-size:20px;margin-bottom:6px}
+.opp p{color:var(--muted);font-size:14.5px;margin-bottom:10px}
+.opp ul{list-style:none}
+.opp li{padding-left:22px;position:relative;margin:6px 0;font-size:14.5px;color:#c2cfdb}
+.opp li::before{content:"✓";position:absolute;left:0;color:var(--acc)}
+.prefs{font-family:var(--mono);font-size:13.5px}
+.prefs div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.prefs div:last-child{border:none}
+.prefs span{color:var(--dim)}
+.prefs b{color:var(--text);font-weight:500;text-align:right}
+
+/* CONTACT */
+.contact{display:grid;grid-template-columns:.85fr 1.15fr;gap:22px}
+.cl a.row{display:flex;gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;color:var(--text);background:var(--panel2);transition:.2s}
+.cl a.row:hover{text-decoration:none;border-color:var(--acc)}
+.cl .ico{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--bg);border:1px solid var(--line2);font-size:18px;flex:none}
+.cl small{display:block;color:var(--dim);font-family:var(--mono);font-size:11.5px}
+form .f{margin-bottom:14px}
+form label{display:block;font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:6px}
+form input,form textarea,form select{width:100%;background:var(--bg);border:1px solid var(--line2);border-radius:10px;padding:12px 14px;color:var(--text);font-family:var(--sans);font-size:15px;outline:none;transition:.2s}
+form input:focus,form textarea:focus,form select:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(57,255,159,.12)}
+form textarea{min-height:150px;resize:vertical}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fmsg{margin-top:12px;font-family:var(--mono);font-size:13px;min-height:20px}
+.fmsg.ok{color:var(--acc)}.fmsg.err{color:var(--crit)}
+.hp{position:absolute;left:-9999px}
+
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:26px 22px;text-align:center;color:var(--dim);font-family:var(--mono);font-size:12.5px}
+
+@media (max-width:960px){
+  .hero,.open-hero,.contact,.two{grid-template-columns:1fr}
+  .three{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .wu-grid{grid-template-columns:1fr}
+  .burger{display:block}
+  .tabs{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg2);border-bottom:1px solid var(--line);padding:10px 16px}
+  .tabs.open{display:flex}
+  .step,.step:first-child,.step:last-child{border-radius:0;min-width:46%}
+}
+@media (max-width:600px){.three,.frow{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="matrix"></canvas><div class="grid-bg"></div><div class="glow a"></div><div class="glow b"></div>
+
+<header>
+  <nav class="nav">
+    <a class="brand" href="#home"><i class="dot"></i>danish<span class="u">@</span>abbas:~$</a>
+    <button class="burger" id="burger" aria-label="Menu">menu</button>
+    <div class="tabs" id="tabs">
+      <button class="tab" data-p="home"><span class="n">01</span>Home</button>
+      <button class="tab" data-p="experience"><span class="n">02</span>Experience</button>
+      <button class="tab" data-p="certifications"><span class="n">03</span>Certifications</button>
+      <button class="tab" data-p="writeups"><span class="n">04</span>Security Write-ups</button>
+      <button class="tab" data-p="open-to"><span class="n">05</span>Open To</button>
+      <button class="tab" data-p="contact"><span class="n">06</span>Contact</button>
+    </div>
+  </nav>
+</header>
+
+<main>
+<!-- ================= HOME ================= -->
+<section class="page" id="home">
+  <div class="hero">
+    <div>
+      <div class="kicker">whoami</div>
+      <h1>Hi, I'm <span class="g">Danish Abbas</span></h1>
+      <div class="typed" id="typed"></div>
+      <p class="sum">Penetration Tester and Cybersecurity Researcher with 2+ years of hands-on offensive security experience. I test web applications, mobile apps and APIs across live production environments and public bug bounty programmes — manual-first in Burp Suite, focused on broken access control, injection, authentication bypasses and business-logic flaws. My SOC work at Pakistan's Federal Board of Revenue gives me the defender's view too.</p>
+      <div class="cta">
+        <a class="btn p" href="#contact">Hire me →</a>
+        <a class="btn" href="#certifications">View certifications</a>
+        <a class="btn" href="https://github.com/DanishAbbas72" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+      <div class="loc"><span>📍 <b>Islamabad, Pakistan</b></span><span>🎓 <b>BS Software Engineering</b></span><span>🛡️ <b>L|PT (Master)</b></span></div>
+    </div>
+    <div class="term">
+      <div class="bar"><i></i><i></i><i></i><span>danish@abbas: ~/profile</span></div>
+<pre><span class="c">$</span> cat profile.yml
+<span class="k">role:</span>      <span class="v">Penetration Tester</span>
+<span class="k">focus:</span>     Web · Mobile · API · AD
+<span class="k">baseline:</span>  OWASP Top 10 / API / Mobile
+<span class="k">location:</span>  Islamabad, PK
+<span class="k">platforms:</span> YesWeHack, Bugcrowd, HTB,
+           TryHackMe, PortSwigger
+<span class="k">certs:</span>     LPT(Master) CPENT CISM CEH
+           CHFI eCPPT eJPT CLLMSP CC
+<span class="k">status:</span>    <span class="w">open_to_opportunities</span>
+<span class="c">$</span> <span class="k">./hack --ethically --report</span>
+<span class="c"># Authorized scope only. Always.</span></pre>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="card stat"><div class="num" data-count="2">0</div><div class="lbl">+ years offensive security</div></div>
+    <div class="card stat"><div class="num" data-count="16">0</div><div class="lbl">certifications &amp; credentials</div></div>
+    <div class="card stat"><div class="num">#<span data-count="1">0</span></div><div class="lbl">Air University CTF — 500+ players</div></div>
+    <div class="card stat"><div class="num">1K</div><div class="lbl">EC-Council Hackers4Humanity elite testers</div></div>
+  </div>
+
+  <div class="sec-h"><h3>About Me</h3><div class="ln"></div></div>
+  <div class="two">
+    <div class="card">
+      <p style="color:#c2cfdb">I'm a Cybersecurity Researcher and Penetration Tester based in Islamabad, Pakistan. I specialise in web application security testing, vulnerability assessment and bug bounty research, applying OWASP Top 10 methodology to identify and responsibly disclose security flaws in real-world applications.</p>
+      <p style="color:#c2cfdb;margin-top:12px">To work faster and go deeper, I build custom Python tooling that automates reconnaissance and streamlines testing workflows — so my time goes into the complex, high-impact bugs scanners miss.</p>
+      <div style="margin-top:16px" class="plats">
+        <div class="plat"><b>▸</b> YesWeHack</div><div class="plat"><b>▸</b> Bugcrowd</div><div class="plat"><b>▸</b> HackTheBox</div><div class="plat"><b>▸</b> TryHackMe</div><div class="plat"><b>▸</b> PortSwigger</div>
+      </div>
+    </div>
+    <div class="card" style="padding:8px 10px">
+      <table class="vt">
+        <thead><tr><th>Research focus</th><th>Category</th></tr></thead>
+        <tbody>
+          <tr><td>Insecure Direct Object Reference (IDOR)</td><td>Broken Access Control</td></tr>
+          <tr><td>Stored &amp; Reflected XSS</td><td>Injection</td></tr>
+          <tr><td>SQL Injection (Error / Boolean-based)</td><td>Injection</td></tr>
+          <tr><td>Authentication Bypass &amp; JWT Flaws</td><td>Broken Authentication</td></tr>
+          <tr><td>Session Management Issues</td><td>Broken Authentication</td></tr>
+          <tr><td>Remote Code Execution</td><td>Critical / Injection</td></tr>
+          <tr><td>Business Logic Vulnerabilities</td><td>Insecure Design</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec-h"><h3>Skills &amp; Arsenal</h3><div class="ln"></div></div>
+  <div class="three">
+    <div class="card skill-card"><h4>⚔️ Offensive Security</h4>
+      <span class="chip g">Web App Pentesting</span><span class="chip g">Mobile App Pentesting</span><span class="chip g">API Security</span><span class="chip g">Network Pentesting</span><span class="chip">Source Code Review</span><span class="chip">Black / Grey-Box</span><span class="chip">Active Directory Attacks</span><span class="chip">Privilege Escalation</span><span class="chip">Lateral Movement</span><span class="chip">SSL Pinning Bypass</span><span class="chip">OSINT &amp; Recon</span><span class="chip">SAST / DAST</span></div>
+    <div class="card skill-card"><h4>🛡️ Defensive &amp; SOC</h4>
+      <span class="chip c">SIEM Alert Triage</span><span class="chip c">QRadar</span><span class="chip c">CrowdStrike</span><span class="chip">Log Analysis</span><span class="chip">IoC Analysis</span><span class="chip">Incident Response</span><span class="chip">MITRE ATT&amp;CK</span><span class="chip">Qualys VMDR</span><span class="chip">Digital Forensics</span><span class="chip">OT Security</span><span class="chip">LLM Security</span></div>
+    <div class="card skill-card"><h4>🧰 Tools</h4>
+      <span class="chip g">Burp Suite</span><span class="chip">Metasploit</span><span class="chip">Nmap</span><span class="chip">sqlmap</span><span class="chip">OWASP ZAP</span><span class="chip">MobSF</span><span class="chip">Frida / Objection</span><span class="chip">JADX</span><span class="chip">Apktool</span><span class="chip">Ghidra</span><span class="chip">BloodHound</span><span class="chip">Impacket</span><span class="chip">Hashcat</span><span class="chip">Nessus</span><span class="chip">OpenVAS</span><span class="chip">Wireshark</span><span class="chip">tcpdump</span><span class="chip">Autopsy</span><span class="chip">Volatility</span></div>
+    <div class="card skill-card"><h4>💻 Languages</h4>
+      <span class="chip g">Python (Advanced)</span><span class="chip">Bash</span><span class="chip">JavaScript</span><span class="chip">PHP (Laravel)</span><span class="chip">SQL</span><span class="chip">HTML5</span></div>
+    <div class="card skill-card"><h4>🐧 Platforms</h4>
+      <span class="chip">Kali Linux</span><span class="chip">Ubuntu</span><span class="chip">BlackArch</span><span class="chip">Windows Server</span><span class="chip">Docker</span></div>
+    <div class="card skill-card"><h4>📐 Standards</h4>
+      <span class="chip c">OWASP Top 10</span><span class="chip c">API Top 10</span><span class="chip c">Mobile Top 10</span><span class="chip">OWASP WSTG</span><span class="chip">CVSS v3.1</span><span class="chip">Responsible Disclosure</span><span class="chip">Technical Report Writing</span></div>
+  </div>
+
+  <div class="sec-h"><h3>Featured Projects</h3><div class="ln"></div></div>
+  <div class="three">
+    <div class="card proj"><div class="ic">🏰</div><h4>Active Directory Attack Lab</h4><p>Built a Windows AD network (DC, member servers, Linux hosts) and attacked it end to end: Kerberoasting, AS-REP Roasting, credential dumping, pass-the-hash and escalation to Domain Admin — every path mapped to MITRE ATT&amp;CK.</p><span class="chip">BloodHound</span><span class="chip">Impacket</span><span class="chip">ATT&amp;CK</span></div>
+    <div class="card proj"><div class="ic">📱</div><h4>Mobile Banking App Pentest</h4><p>Black-box assessment of a mobile banking app with Burp Suite and MobSF. Bypassed SSL pinning to test server-side authorisation directly; findings reported against OWASP Mobile Top 10 with severity and fixes.</p><span class="chip">Frida</span><span class="chip">MobSF</span><span class="chip">Mobile Top 10</span></div>
+    <div class="card proj"><div class="ic">🐍</div><h4>Python Recon &amp; Enumeration Tooling</h4><p>Custom offensive tooling that chains Nmap, subdomain enumeration and HTTP probing to automate reconnaissance and enumeration — cutting repetitive scanning so effort goes to complex attack vectors.</p><span class="chip">Python</span><span class="chip">Automation</span><span class="chip">Recon</span></div>
+    <div class="card proj"><div class="ic">🎣</div><h4>Phishing URL Detection — ML</h4><p>Machine learning model detecting phishing URLs from engineered features (URL length, domain entropy, suspicious tokens); multiple classifiers evaluated with precision, recall and F1.</p><span class="chip">Scikit-Learn</span><span class="chip">Feature Engineering</span></div>
+    <div class="card proj"><div class="ic">🏥</div><h4>Medical Services Web App</h4><p>Final-year project in PHP Laravel, MySQL and JavaScript, secure by design: role-based access, HTTPS, server-side validation, parameterised queries and output encoding.</p><span class="chip">Laravel</span><span class="chip">Secure SDLC</span></div>
+    <div class="card proj"><div class="ic">📝</div><h4>Security Research Write-ups</h4><p>Proof-of-concept write-ups on IDOR, stored XSS, JWT “none” algorithm bypass, error-based SQLi and reflected XSS — documented with root cause and remediation.</p><a href="https://github.com/DanishAbbas72/security-research" target="_blank" rel="noopener">security-research ↗</a></div>
+  </div>
+
+  <div class="sec-h"><h3>Methodology</h3><div class="ln"></div></div>
+  <div class="method">
+    <div class="step"><div class="no">01</div><b>Reconnaissance</b><small>Subdomains, OSINT, attack-surface mapping</small></div>
+    <div class="step"><div class="no">02</div><b>Enumeration</b><small>Endpoints, roles, parameters, tech stack</small></div>
+    <div class="step"><div class="no">03</div><b>Exploitation</b><small>Manual-first validation of real impact</small></div>
+    <div class="step"><div class="no">04</div><b>Post-Exploitation</b><small>Privilege escalation &amp; lateral movement</small></div>
+    <div class="step"><div class="no">05</div><b>Reporting</b><small>PoC, CVSS v3.1, fix advice &amp; retest</small></div>
+  </div>
+  <p class="note">All assessments follow responsible disclosure — testing only within authorised scope or controlled labs.</p>
+  <div class="quote">“Security is not a product, but a process.”<span>— Bruce Schneier</span></div>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section class="page" id="experience">
+  <div class="kicker">career.log</div>
+  <h2 class="title">Experience</h2>
+  <p class="lead">From public bug bounty programmes to protecting national systems and delivering client penetration tests.</p>
+  <div class="timeline">
+    <div class="tl card">
+      <div class="head"><div><h4>Penetration Tester</h4><div class="org">Dependibot · Islamabad, Pakistan</div></div><span class="when now">Nov 2026 — Present</span></div>
+      <ul>
+        <li>Test source code, web and mobile apps, APIs and servers for weaknesses, misconfigurations and exploitable vulnerabilities.</li>
+        <li>Combine SAST and DAST tooling with manual testing, validating every finding by hand so the team only receives confirmed, real issues.</li>
+        <li>Use OWASP Top 10, API Security Top 10 and Mobile Top 10 as a baseline, with extra attention to login flows, permissions, injection points and business logic.</li>
+        <li>Write up each assessment with proof-of-concept evidence, CVSS risk ratings and clear fix advice, then retest once developers apply fixes.</li>
+      </ul>
+      <div style="margin-top:10px"><span class="chip g">SAST/DAST</span><span class="chip">API Security</span><span class="chip">Mobile</span><span class="chip">Retesting</span></div>
+    </div>
+    <div class="tl past card">
+      <div class="head"><div><h4>Cybersecurity Analyst</h4><div class="org">Trillium Information Security Systems · Client: Federal Board of Revenue (FBR)</div></div><span class="when">May 2026 — Oct 2026</span></div>
+      <ul>
+        <li>Worked in the SOC reviewing SIEM alerts and investigating suspicious traffic, unauthorised login attempts, signs of malware and unusual user activity.</li>
+        <li>Supported incident investigations by correlating logs, checking indicators of compromise and mapping attacker behaviour to MITRE ATT&amp;CK.</li>
+        <li>Carried out vulnerability assessments for critical national systems.</li>
+      </ul>
+      <div style="margin-top:10px"><span class="chip c">SOC</span><span class="chip">SIEM</span><span class="chip">QRadar</span><span class="chip">MITRE ATT&amp;CK</span><span class="chip">VA</span></div>
+    </div>
+    <div class="tl past card">
+      <div class="head"><div><h4>Bug Bounty Hunter</h4><div class="org">YesWeHack · Remote</div></div><span class="when">Aug 2024 — Apr 2026</span></div>
+      <ul>
+        <li>Found and responsibly reported critical, high and medium severity bugs in live web and mobile applications, networks and infrastructure — including RCE, IDOR, stored and reflected XSS, SQL injection and authentication bypass.</li>
+        <li>Tested web, mobile and API targets by hand in Burp Suite, focusing on access control, session handling and logic flaws automated scanners missed.</li>
+        <li>Wrote reports covering root cause, step-by-step reproduction, business impact and remediation, scored with CVSS v3.1 and mapped to OWASP Top 10.</li>
+        <li>Built a Python recon script tying together Nmap, subdomain enumeration and HTTP probing, eliminating repetitive scanning.</li>
+      </ul>
+      <div style="margin-top:10px"><span class="chip g">RCE</span><span class="chip g">IDOR</span><span class="chip">XSS</span><span class="chip">SQLi</span><span class="chip">Auth Bypass</span></div>
+    </div>
+  </div>
+
+  <div class="sec-h"><h3>Honours &amp; Awards</h3><div class="ln"></div></div>
+  <div class="two">
+    <div class="card award"><div class="medal">🏅</div><div><h4>EC-Council Hackers4Humanity — Elite 1,000</h4><div class="m">Jul 2026 · Sponsored CPENT Challenge</div><p>Selected by EC-Council as one of 1,000 elite penetration testers worldwide. Won a fully sponsored CPENT voucher, passed the 24-hour, fully practical, proctored exam with a high score and earned both C|PENT and L|PT. Each pass funds a US$1,000 cybersecurity scholarship for an underprivileged learner.</p><a href="https://www.eccouncil.org/hackers4humanity/" target="_blank" rel="noopener">Programme ↗</a></div></div>
+    <div class="card award"><div class="medal">🥇</div><div><h4>First Place — Ethical Hacking CTF</h4><div class="m">Oct 2025 · Air University, Pakistan</div><p>Invited to compete in Air University's Ethical Hacking Capture the Flag competition and won first place among 500+ participants.</p></div></div>
+  </div>
+
+  <div class="sec-h"><h3>Education &amp; Training</h3><div class="ln"></div></div>
+  <div class="three">
+    <div class="card"><div class="kicker" style="margin-bottom:6px">2020 — 2024</div><h4 style="font-size:17px">BS Software Engineering</h4><p style="color:var(--acc2);font-family:var(--mono);font-size:13px;margin:4px 0 10px">Capital University of Science &amp; Technology (CUST)</p><p style="color:var(--muted);font-size:14px">Information Security, Computer Networking, Operating Systems, Database Systems, Data Structures, OOP and AI.</p></div>
+    <div class="card"><div class="kicker" style="margin-bottom:6px">Feb — Apr 2026</div><h4 style="font-size:17px">Certified Ethical Hacker Training</h4><p style="color:var(--acc2);font-family:var(--mono);font-size:13px;margin:4px 0 10px">NAVTTC · MetaPi Technologies</p><p style="color:var(--muted);font-size:14px">National Vocational and Technical Training Commission programme, Islamabad.</p></div>
+    <div class="card"><div class="kicker" style="margin-bottom:6px">Jun 2026</div><h4 style="font-size:17px">Computer Hacking Forensic Investigator Training</h4><p style="color:var(--acc2);font-family:var(--mono);font-size:13px;margin:4px 0 10px">PSEB · Corvit Network</p><p style="color:var(--muted);font-size:14px">Pakistan Software Export Board programme, Islamabad.</p></div>
+  </div>
+</section>
+
+<!-- ================= CERTIFICATIONS ================= -->
+<section class="page" id="certifications">
+  <div class="kicker">credentials --verify</div>
+  <h2 class="title">Certifications</h2>
+  <p class="lead">Industry credentials across offensive security, forensics, management and defence. Click any certificate to view the original.</p>
+  <div class="filters" id="filters">
+    <button class="fbtn on" data-f="all">All</button>
+    <button class="fbtn" data-f="off">Offensive</button>
+    <button class="fbtn" data-f="mgmt">Management &amp; GRC</button>
+    <button class="fbtn" data-f="def">Defence &amp; Forensics</button>
+    <button class="fbtn" data-f="fnd">Foundations</button>
+  </div>
+  <div class="cert-grid" id="certGrid"></div>
+</section>
+
+<!-- ================= WRITEUPS ================= -->
+<section class="page" id="writeups">
+  <div class="kicker">hacktivity --disclosed</div>
+  <h2 class="title">Security Write-ups</h2>
+  <p class="lead">Six publicly disclosed HackerOne reports I study as reference cases — each a different vulnerability class, with my breakdown of the attack chain, impact and the lesson for testers. All credit belongs to the original researchers.</p>
+  <div class="wu-grid" id="wuGrid"></div>
+  <p class="note">Summaries are my own analysis of publicly disclosed reports. Follow the links to read each researcher's original report on HackerOne.</p>
+</section>
+
+<!-- ================= OPEN TO ================= -->
+<section class="page" id="open-to">
+  <div class="kicker">availability</div>
+  <h2 class="title">Open To</h2>
+  <div class="status"><i></i>Actively looking — available now</div>
+  <p class="lead">I'm open to two kinds of opportunities. If you have one, I'd love to hear from you.</p>
+  <div class="open-hero">
+    <div style="display:grid;gap:18px">
+      <div class="card opp"><div class="ic">🎯</div><div>
+        <h4>Penetration Testing Roles</h4>
+        <p>Full-time, contract or freelance offensive security work where I can deliver real, validated findings.</p>
+        <ul>
+          <li>Web application, API and mobile application penetration testing</li>
+          <li>Network &amp; internal infrastructure / Active Directory assessments</li>
+          <li>VAPT engagements, source code review and red-team support</li>
+          <li>Application security and bug bounty / vulnerability research</li>
+        </ul></div></div>
+      <div class="card opp b"><div class="ic">🎓</div><div>
+        <h4>Master's in Cybersecurity</h4>
+        <p>Admission and scholarship / funded opportunities for a Master's degree in Cybersecurity or Information Security.</p>
+        <ul>
+          <li>Research interests: offensive security, web &amp; API security, LLM/AI security</li>
+          <li>Graduate research or teaching assistantships</li>
+          <li>Funded programmes and international scholarships</li>
+          <li>BS Software Engineering (CUST) with 16 industry credentials</li>
+        </ul></div></div>
+    </div>
+    <div class="card">
+      <h4 style="font-family:var(--mono);color:var(--acc2);font-size:14px;margin-bottom:8px">preferences.conf</h4>
+      <div class="prefs">
+        <div><span>Roles</span><b>Pentester · AppSec · VAPT</b></div>
+        <div><span>Studies</span><b>MS Cybersecurity</b></div>
+        <div><span>Work mode</span><b>Remote · Hybrid · On-site</b></div>
+        <div><span>Location</span><b>Islamabad · Open to relocate</b></div>
+        <div><span>Engagement</span><b>Full-time · Contract</b></div>
+        <div><span>Top creds</span><b>L|PT Master · C|PENT · CISM</b></div>
+      </div>
+      <a class="btn p" href="#contact" style="margin-top:18px;width:100%;justify-content:center">Get in touch →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="page" id="contact">
+  <div class="kicker">contact --secure</div>
+  <h2 class="title">Contact Me</h2>
+  <p class="lead">Job offer, research opportunity, scholarship or an engagement? Send a message — it goes straight to my inbox.</p>
+  <div class="contact">
+    <div class="card cl">
+      <a class="row" href="mailto:danish.infosec12@gmail.com"><span class="ico">✉️</span><span><small>EMAIL</small>danish.infosec12@gmail.com</span></a>
+      <a class="row" href="https://www.linkedin.com/in/danish-abbas-132411216/" target="_blank" rel="noopener"><span class="ico">in</span><span><small>LINKEDIN</small>danish-abbas-132411216</span></a>
+      <a class="row" href="https://github.com/DanishAbbas72" target="_blank" rel="noopener"><span class="ico">⌥</span><span><small>GITHUB</small>DanishAbbas72</span></a>
+      <div class="row" style="display:flex;gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)"><span class="ico">📍</span><span><small>LOCATION</small>Islamabad, Pakistan (PKT, UTC+5)</span></div>
+    </div>
+    <div class="card">
+      <form id="cform" action="https://formsubmit.co/danish.infosec12@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New message from your portfolio">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+        <div class="frow">
+          <div class="f"><label for="nm">Name *</label><input id="nm" name="name" required placeholder="Your name"></div>
+          <div class="f"><label for="em">Email *</label><input id="em" type="email" name="email" required placeholder="you@company.com"></div>
+        </div>
+        <div class="frow">
+          <div class="f"><label for="co">Company / University</label><input id="co" name="organization" placeholder="Optional"></div>
+          <div class="f"><label for="ty">Topic</label><select id="ty" name="topic"><option>Penetration testing role</option><option>Master's in Cybersecurity opportunity</option><option>Security assessment / engagement</option><option>Collaboration</option><option>Other</option></select></div>
+        </div>
+        <div class="f"><label for="ms">Message *</label><textarea id="ms" name="message" required placeholder="Tell me about the opportunity…"></textarea></div>
+        <button class="btn p" type="submit" id="sbtn">Send message ↗</button>
+        <div class="fmsg" id="fmsg"></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© <span id="yr"></span> Danish Abbas · Penetration Tester · Built for GitHub Pages · <a href="https://github.com/DanishAbbas72">github.com/DanishAbbas72</a></footer>
+
+<div class="modal" id="modal"><div class="box">
+  <div class="mh"><b id="mTitle"></b><button class="x" id="mClose">✕ esc</button></div>
+  <div class="mb" id="mBody"></div>
+  <div class="mf" id="mFoot"></div>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+/* ---------- data ---------- */
+const CERTS=[
+ {a:"L|PT (Master)",n:"Licensed Penetration Tester (Master)",i:"EC-Council",d:"17 Aug 2026",id:"ECC8695123740",f:"LPT Licensed Penetration Tester.pdf",c:"off",star:1},
+ {a:"C|PENT",n:"Certified Penetration Testing Professional",i:"EC-Council",d:"17 Aug 2026",id:"ECC5674930128",f:"CPENT Certified Penetration Testing Professional.pdf",c:"off",star:1},
+ {a:"CISM",n:"Certified Information Security Manager",i:"ISACA",d:"24 Nov 2026",id:"2616572",f:"CISM Certified Information Security Manager.pdf",c:"mgmt",star:1},
+ {a:"C|EH",n:"Certified Ethical Hacker",i:"EC-Council",d:"23 Aug 2026",id:"ECC5172809463",f:"CEH Certified Ethical Hacking.pdf",c:"off"},
+ {a:"C|HFI",n:"Computer Hacking Forensic Investigator",i:"EC-Council",d:"12 Sep 2026",id:"ECC1329578460",f:"CHFI Computer Hacking Forensic Investigator.pdf",c:"def"},
+ {a:"eCPPT",n:"Certified Professional Penetration Tester",i:"INE Security",d:"15 May 2026",id:"192420185",f:"eCPPT Certified Professional Penetration Tester.pdf",c:"off"},
+ {a:"eJPT",n:"Junior Penetration Tester",i:"INE Security",d:"3 Jan 2026",id:"170815480",f:"eJPT Junior Penetration Tester.pdf",c:"off"},
+ {a:"CLLMSP",n:"Certified LLM Security Professional",i:"Red Team Leaders",d:"1 Jun 2026",id:"",f:"CLLMSP Certified LLM Secururity Professional.pdf",c:"off",v:"https://courses.redteamleaders.com/exam-completion/8139fdc1dd9b1570"},
+ {a:"OOSE",n:"OPSWAT OT Security Expert",i:"OPSWAT Academy",d:"22 Sep 2025",id:"M8_aBUIUiA",f:"OT Security Expert.pdf",c:"def",v:"https://learn.opswatacademy.com/certificate/M8_aBUIUiA"},
+ {a:"VMDR",n:"Vulnerability Management, Detection & Response",i:"Qualys",d:"29 Jan 2026",id:"",f:"VMDR Vulnerability Management Detection and Response.pdf",c:"def"},
+ {a:"CC",n:"Certified in Cybersecurity",i:"ISC2",d:"22 Sep 2024",id:"",f:"ISC2 CC-Certified in Cybersecurity.pdf",c:"fnd"},
+ {a:"CISSP",n:"CISSP (Updated) — Short Course, Grade 95",i:"IT Masters · Charles Sturt University",d:"15 Jul 2024",id:"",f:"CISSP Updated Charles Sturt University.pdf",c:"mgmt"},
+ {a:"Google",n:"Google Cybersecurity Professional Certificate",i:"Google",d:"5 Oct 2025",id:"",f:"Google Cybersecurity.pdf",c:"fnd"},
+ {a:"Cisco",n:"Ethical Hacker",i:"Cisco Networking Academy",d:"20 Dec 2024",id:"",f:"CISCO Certified Ethical Hacker.pdf",c:"off"},
+ {a:"EHE",n:"Ethical Hacking Essentials",i:"EC-Council",d:"8 Jun 2024",id:"334539",f:"EHE Ethical Hacking Essentials.pdf",c:"fnd"},
+ {a:"Linux 100",n:"Linux 100: Fundamentals",i:"TCM Security",d:"27 Sep 2024",id:"cert_q6shcjvz",f:"Linux 100 - TCM Security.pdf",c:"fnd"}
+];
+const WU=[
+ {cls:"SSRF → Cloud Metadata → Root",sev:"crit",t:"SSRF in Exchange leads to ROOT access in all instances",p:"Shopify",r:"0xacb",b:"$25,000",id:"341876",
+  s:"The screenshot feature of Shopify Exchange rendered attacker-controlled store content on the server. By making that page fetch internal URLs, the server was coerced into requesting the Google Cloud metadata service — using the older v1beta1 endpoint that didn't demand the special metadata header.",
+  i:"The metadata service handed back a service-account token and kube-env data; the Kubelet credentials inside allowed full control of the Kubernetes cluster — root on every container in that infrastructure subset.",
+  f:"Shopify disabled the feature within an hour, deployed a metadata-concealment proxy and blocked internal IP access across all subsets.",
+  l:"Any server-side renderer (screenshots, PDF generators, link previews) is an SSRF candidate. Always test cloud metadata endpoints, including legacy API versions."},
+ {cls:"Path Traversal → Arbitrary File Read → RCE",sev:"crit",t:"Arbitrary file read via the UploadsRewriter when moving an issue",p:"GitLab",r:"vakzz (William Bowling)",b:"$20,000",id:"827052",
+  s:"When an issue was moved between projects, GitLab's UploadsRewriter copied any files referenced in its Markdown. The filename captured from the /uploads/&lt;secret&gt;/&lt;file&gt; pattern was never validated, so ../ sequences could point at any file on the server.",
+  i:"Moving a crafted issue copied server files (e.g. /etc/passwd, secrets.yml) into an attacker-readable upload. Leaking Rails' secret_key_base allowed forging signed cookies that deserialised into remote code execution.",
+  f:"Patched in GitLab 12.9.1 / 12.8.8 / 12.7.8 by validating the referenced file path.",
+  l:"Trace every place user input becomes a file path — including indirect flows like copy/move/import features — and think about what a file read unlocks next."},
+ {cls:"SQL Injection (XML-encoded)",sev:"crit",t:"SQL Injection extracts Starbucks enterprise accounting, financial, payroll database",p:"Starbucks",r:"spaceraccoon (Eugene Lim)",b:"$4,000",id:"531051",
+  s:"A web service backed by Microsoft Dynamics AX, found via subdomain enumeration, accepted XML. After XXE attempts failed, the researcher returned a month later and noticed an XML-encoded single quote triggered a database error — confirmed with sqlmap against Microsoft SQL Server 2012.",
+  i:"The injectable database held enterprise accounting, tax, receipt and payroll records. The researcher stopped testing as soon as sensitive data was confirmed and reported it.",
+  f:"Starbucks fixed the issue within about two days of the April 2019 report.",
+  l:"Revisit 'dead' endpoints, and encode payloads for the transport format (XML/JSON) — filters often miss encoded quotes. Stop at proof of impact."},
+ {cls:"IDOR / Broken Access Control",sev:"high",t:"[api.pandao.ru] IDOR for order delivery address",p:"Mail.ru",r:"n4sty",b:"$3,000",id:"723461",
+  s:"An API endpoint for marketplace orders used a direct object identifier to fetch delivery details but never checked that the order belonged to the logged-in user. Swapping the ID returned another customer's order data.",
+  i:"Exposure of other customers' delivery addresses and associated personal data (PII) — a privacy breach scalable by iterating identifiers.",
+  f:"Server-side ownership checks on the order resource.",
+  l:"For every object reference, test with a second account. Authorisation must be enforced per object on the server, not by hiding IDs."},
+ {cls:"Authentication Bypass",sev:"crit",t:"Shopify admin authentication bypass using partners.shopify.com",p:"Shopify",r:"uzsunnyz",b:"$20,000",id:"270981",
+  s:"Shopify Partners can request 'collaborator' access to merchant stores. The researcher found that by creating two partner accounts that shared the same business email, the collaborator-access flow could be abused so that access was granted to a store without the merchant's genuine approval.",
+  i:"Unauthorised access to the Shopify admin of a targeted store — store data, orders and customer information — which earned one of Shopify's largest bounties at the time.",
+  f:"Shopify fixed the collaborator-access logic in the Partners platform so access is bound to the correct, verified account.",
+  l:"Cross-product SSO and 'login as' features are high-value targets. Test what happens when identity attributes (email) change before verification."},
+ {cls:"HTTP Request Smuggling (CL.TE)",sev:"crit",t:"Mass account takeovers using HTTP Request Smuggling on Slack",p:"Slack",r:"defparam (Evan Custodio)",b:"$6,500",id:"737140",
+  s:"On slackb.com the front-end trusted Content-Length while the back-end honoured Transfer-Encoding (CL.TE). A smuggled request poisoned the back-end socket so the next customer's request was hijacked into an open redirect pointing at the researcher's collaborator server — carrying Slack domain cookies with it.",
+  i:"Victims' secret session cookies (the 'd' cookie) were captured, enabling automated, mass account takeover and access to private workspace data.",
+  f:"Slack patched the issue within 24 hours of the November 2019 report.",
+  l:"Desync bugs hit everyone behind the same proxy. Test CL.TE / TE.CL / TE.TE variants with Burp's HTTP Request Smuggler — carefully, as they affect real users."}
+];
+/* ---------- router ---------- */
+const pages=[...document.querySelectorAll('.page')],tabs=[...document.querySelectorAll('.tab')];
+function go(){const h=(location.hash||'#home').slice(1);const t=pages.some(p=>p.id===h)?h:'home';
+  pages.forEach(p=>p.classList.toggle('active',p.id===t));tabs.forEach(b=>b.classList.toggle('active',b.dataset.p===t));
+  document.getElementById('tabs').classList.remove('open');requestAnimationFrame(()=>window.scrollTo(0,0));if(t==='certifications')renderThumbs();if(t==='home')counters();}
+tabs.forEach(b=>b.onclick=()=>{location.hash=b.dataset.p});
+window.addEventListener('hashchange',go);
+document.getElementById('burger').onclick=()=>document.getElementById('tabs').classList.toggle('open');
+document.getElementById('yr').textContent=new Date().getFullYear();
+/* ---------- typed ---------- */
+(function(){const w=["Penetration Tester","Application Security Engineer","Bug Bounty Hunter","Cybersecurity Analyst","L|PT (Master) · C|PENT · CISM"];let i=0,j=0,d=false;const el=document.getElementById('typed');
+ (function tick(){const s=w[i];el.textContent=s.slice(0,j);if(!d&&j<s.length)j++;else if(!d){d=true;return setTimeout(tick,1600)}else if(j>0)j--;else{d=false;i=(i+1)%w.length}setTimeout(tick,d?35:70)})();})();
+/* ---------- counters ---------- */
+function counters(){document.querySelectorAll('[data-count]').forEach(e=>{const t=+e.dataset.count;let n=0;const st=()=>{n++;e.textContent=n;if(n<t)setTimeout(st,60)};e.textContent=0;setTimeout(st,200)})}
+/* ---------- matrix bg ---------- */
+(function(){const c=document.getElementById('matrix'),x=c.getContext('2d');let W,H,cols,drops;const ch="01アイウエオカキクケコ<>/{}$#";
+ function rs(){W=c.width=innerWidth;H=c.height=innerHeight;cols=Math.floor(W/18);drops=Array(cols).fill(0).map(()=>Math.random()*H/18)}rs();addEventListener('resize',rs);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ setInterval(()=>{x.fillStyle='rgba(7,11,16,.18)';x.fillRect(0,0,W,H);x.fillStyle='#39ff9f';x.font='14px JetBrains Mono, monospace';
+  drops.forEach((y,k)=>{x.fillText(ch[Math.floor(Math.random()*ch.length)],k*18,y*18);drops[k]=y*18>H&&Math.random()>.975?0:y+1})},70);})();
+/* ---------- certificates ---------- */
+const grid=document.getElementById('certGrid');
+grid.innerHTML=CERTS.map((c,k)=>`<div class="card cert" data-c="${c.c}" data-k="${k}" tabindex="0">
+  <div class="thumb"><canvas data-f="certs/${encodeURIComponent(c.f)}"></canvas><span class="ld">loading…</span>${c.star?'<span class="badge">★ FEATURED</span>':''}</div>
+  <div class="info"><div class="abbr">${c.a}</div><h4>${c.n}</h4><div class="iss">${c.i}</div>
+  <div class="meta"><span>${c.d}</span><span>${c.id?'ID '+c.id:(c.v?'verifiable':'')}</span></div></div></div>`).join('');
+document.querySelectorAll('.fbtn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.fbtn').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  grid.querySelectorAll('.cert').forEach(e=>e.style.display=(b.dataset.f==='all'||e.dataset.c===b.dataset.f)?'':'none')});
+let pdfReady=false,rendered=false;
+function initPdf(){if(pdfReady||!window.pdfjsLib)return !!window.pdfjsLib;pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';pdfReady=true;return true}
+async function draw(url,canvas,width){const pdf=await pdfjsLib.getDocument(url).promise;const pg=await pdf.getPage(1);let vp=pg.getViewport({scale:1});
+  const sc=width/vp.width;vp=pg.getViewport({scale:sc});canvas.width=vp.width;canvas.height=vp.height;await pg.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise;return canvas}
+function trim(cv){const x=cv.getContext('2d'),{width:w,height:h}=cv,d=x.getImageData(0,0,w,h).data;let t=h,b=0,l=w,r=0;
+  for(let y=0;y<h;y+=2)for(let X=0;X<w;X+=2){const i=(y*w+X)*4;if(d[i]<235||d[i+1]<235||d[i+2]<235){if(y<t)t=y;if(y>b)b=y;if(X<l)l=X;if(X>r)r=X}}
+  if(b<=t||r<=l)return cv;const o=document.createElement('canvas');o.width=r-l+8;o.height=b-t+8;const ox=o.getContext('2d');ox.fillStyle='#fff';ox.fillRect(0,0,o.width,o.height);ox.drawImage(cv,l-4,t-4,o.width,o.height,0,0,o.width,o.height);return o}
+async function renderThumbs(){if(rendered)return;if(!initPdf()){setTimeout(renderThumbs,300);return}rendered=true;
+  for(const cv of grid.querySelectorAll('canvas[data-f]')){try{const tmp=document.createElement('canvas');await draw(cv.dataset.f,tmp,700);const t=trim(tmp);
+    cv.width=t.width;cv.height=t.height;cv.getContext('2d').drawImage(t,0,0);cv.nextElementSibling.remove()}catch(e){cv.nextElementSibling.textContent='Open certificate ↗'}}}
+const modal=document.getElementById('modal');
+async function openCert(k){const c=CERTS[k];document.getElementById('mTitle').textContent=c.a+' — '+c.n;const mb=document.getElementById('mBody');mb.innerHTML='<p style="padding:40px;color:#456;font-family:monospace">loading…</p>';
+  document.getElementById('mFoot').innerHTML=`<a class="btn p" href="certs/${encodeURIComponent(c.f)}" target="_blank" rel="noopener">Open PDF ↗</a>${c.v?`<a class="btn" href="${c.v}" target="_blank" rel="noopener">Verify online ↗</a>`:''}<span style="margin-left:auto;font-family:var(--mono);font-size:12.5px;color:var(--muted);align-self:center">${c.i} · ${c.d}${c.id?' · ID '+c.id:''}</span>`;
+  modal.classList.add('open');if(!initPdf()){mb.innerHTML='';return}try{const tmp=document.createElement('canvas');await draw('certs/'+encodeURIComponent(c.f),tmp,1500);mb.innerHTML='';mb.appendChild(trim(tmp))}catch(e){mb.innerHTML='<p style="padding:40px">Preview unavailable — use “Open PDF”.</p>'}}
+grid.addEventListener('click',e=>{const el=e.target.closest('.cert');if(el)openCert(+el.dataset.k)});
+grid.addEventListener('keydown',e=>{const el=e.target.closest('.cert');if(el&&e.key==='Enter')openCert(+el.dataset.k)});
+document.getElementById('mClose').onclick=()=>modal.classList.remove('open');
+modal.onclick=e=>{if(e.target===modal)modal.classList.remove('open')};
+addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
+/* ---------- write-ups ---------- */
+document.getElementById('wuGrid').innerHTML=WU.map(w=>`<div class="card wu">
+ <div class="top"><span class="sev ${w.sev}">${w.sev==='crit'?'CRITICAL':'HIGH'}</span><span class="bounty">${w.b} bounty</span></div>
+ <div class="cls">${w.cls}</div><h4>${w.t}</h4><div class="prog">${w.p} · reported by @${w.r} · #${w.id}</div>
+ <div class="blk"><b>Summary</b><p>${w.s}</p></div>
+ <details><summary>impact · fix · lessons</summary>
+  <div class="blk"><b>Impact</b><p>${w.i}</p></div><div class="blk"><b>Remediation</b><p>${w.f}</p></div><div class="blk"><b>Takeaway for testers</b><p>${w.l}</p></div></details>
+ <div class="foot"><span class="chip c">${w.p}</span><a class="btn" href="https://hackerone.com/reports/${w.id}" target="_blank" rel="noopener">Read on HackerOne ↗</a></div></div>`).join('');
+/* ---------- contact form ---------- */
+document.getElementById('cform').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=document.getElementById('fmsg'),b=document.getElementById('sbtn');
+  b.disabled=true;b.textContent='Sending…';m.className='fmsg';m.textContent='';
+  try{const r=await fetch('https://formsubmit.co/ajax/danish.infosec12@gmail.com',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)});const j=await r.json().catch(()=>({}));
+    if(r.ok&&(j.success===true||j.success==='true')){m.className='fmsg ok';m.textContent='✓ Message sent. I will get back to you soon.';f.reset()}
+    else throw new Error(j.message||'failed')}
+  catch(err){m.className='fmsg err';m.innerHTML='Could not send right now. Please email <a href="mailto:danish.infosec12@gmail.com">danish.infosec12@gmail.com</a> directly.'}
+  b.disabled=false;b.textContent='Send message ↗'});
+go();
+</script>
+</body>
+</html>

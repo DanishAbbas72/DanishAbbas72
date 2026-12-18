@@ -61,14 +61,15 @@ section.page{display:block;counter-increment:sec;position:relative;margin:0 0 34
   backdrop-filter:blur(6px);box-shadow:0 30px 80px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.03);
   transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1),border-color .4s}
 section.page::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--acc),var(--acc2),transparent);opacity:.55}
-section.page::after{content:counter(sec,decimal-leading-zero) " / 08";position:absolute;top:20px;right:26px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--dim)}
+section.page::after{content:counter(sec,decimal-leading-zero) " / 07";position:absolute;top:20px;right:26px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--dim)}
 section.page.active{border-color:var(--line2)}
 section.page.rv{opacity:0;transform:translateY(28px)}
 section.page.rv.in{opacity:1;transform:none}
-section#home{padding-top:30px}
+section#home{background:none;border:none;box-shadow:none;backdrop-filter:none;border-radius:0;padding:0;margin-bottom:34px;overflow:visible;counter-increment:none}
+section#home::before,section#home::after{content:none}
 .hero>*{min-width:0}
 @media (max-width:960px){.hero{grid-template-columns:minmax(0,1fr)}.av-meta,.av-meta .kicker{white-space:normal;min-width:0}}
-@media (max-width:700px){section.page{padding:34px 18px 36px;border-radius:20px;margin-bottom:22px}section.page::after{top:12px;right:16px;font-size:11px}}
+@media (max-width:700px){section.page:not(#home){padding:34px 18px 36px;border-radius:20px;margin-bottom:22px}section.page::after{top:12px;right:16px;font-size:11px}}
 @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
 .kicker{font-family:var(--mono);color:var(--acc);font-size:13px;letter-spacing:.08em;margin-bottom:10px}

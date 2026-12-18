@@ -54,8 +54,21 @@ header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rg
 .burger{display:none;margin-left:auto;background:none;border:1px solid var(--line2);color:var(--text);border-radius:8px;padding:6px 10px;font-family:var(--mono);cursor:pointer}
 
 main{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:34px 22px 80px}
-section.page{display:none;animation:fade .45s ease;scroll-margin-top:200px}
-section.page.active{display:block}
+main{counter-reset:sec}
+section.page{display:block;counter-increment:sec;position:relative;margin:0 0 34px;padding:46px 48px 50px;scroll-margin-top:84px;
+  border:1px solid var(--line);border-radius:26px;overflow:clip;
+  background:radial-gradient(900px 320px at 0% 0%,rgba(57,255,159,.055),transparent 60%),radial-gradient(700px 300px at 100% 100%,rgba(34,211,238,.045),transparent 60%),linear-gradient(180deg,rgba(14,22,31,.78),rgba(9,14,20,.66));
+  backdrop-filter:blur(6px);box-shadow:0 30px 80px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.03);
+  transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1),border-color .4s}
+section.page::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--acc),var(--acc2),transparent);opacity:.55}
+section.page::after{content:counter(sec,decimal-leading-zero) " / 08";position:absolute;top:20px;right:26px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--dim)}
+section.page.active{border-color:var(--line2)}
+section.page.rv{opacity:0;transform:translateY(28px)}
+section.page.rv.in{opacity:1;transform:none}
+section#home{padding-top:30px}
+.hero>*{min-width:0}
+@media (max-width:960px){.hero{grid-template-columns:minmax(0,1fr)}.av-meta,.av-meta .kicker{white-space:normal;min-width:0}}
+@media (max-width:700px){section.page{padding:34px 18px 36px;border-radius:20px;margin-bottom:22px}section.page::after{top:12px;right:16px;font-size:11px}}
 @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
 .kicker{font-family:var(--mono);color:var(--acc);font-size:13px;letter-spacing:.08em;margin-bottom:10px}
@@ -76,7 +89,7 @@ h2.title{font-size:clamp(28px,4vw,42px);margin-bottom:10px}
 
 /* HOME */
 .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center;padding:20px 0 40px}
-.hero h1{font-size:clamp(28px,5.6vw,68px);letter-spacing:-.02em;margin:6px 0 10px}
+.hero h1{font-size:clamp(25px,4.4vw,58px);letter-spacing:-.02em;margin:6px 0 10px;white-space:nowrap}
 .hero h1 .g{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .typed{font-family:var(--mono);font-size:clamp(15px,2vw,19px);color:var(--acc2);min-height:30px}
 .typed::after{content:"▋";color:var(--acc);animation:pulse 1s steps(1) infinite;margin-left:2px}
@@ -250,6 +263,19 @@ form textarea{min-height:150px;resize:vertical}
 @media (max-width:960px){.explore,.myw,.cov{grid-template-columns:1fr 1fr}.disclose{grid-template-columns:1fr 1fr}.pt-grid{grid-template-columns:1fr}}
 @media (max-width:600px){.explore,.myw,.cov,.disclose{grid-template-columns:1fr}}
 
+
+/* RESEARCH INTERESTS */
+.ri{margin-top:4px;padding:28px}
+.ri-p{color:#c2cfdb;font-size:16px;line-height:1.75;max-width:900px}
+.ri-p b{color:var(--acc);font-weight:600}
+.ri-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.ri-col{border:1px solid var(--line);border-radius:14px;padding:16px;background:rgba(5,8,12,.45)}
+.ri-col h4{font-family:var(--mono);font-size:14px;color:var(--acc2);margin-bottom:10px}
+.ev{display:block;padding:10px 12px;margin-top:8px;border:1px solid var(--line2);border-radius:10px;color:var(--text);font-size:14px;line-height:1.4;background:var(--panel);transition:.2s}
+.ev:hover{text-decoration:none;border-color:var(--acc);transform:translateX(3px)}
+.ev span{display:block;font-family:var(--mono);font-size:11px;color:var(--acc);text-transform:uppercase;letter-spacing:.07em;margin-bottom:2px}
+@media (max-width:960px){.ri-grid{grid-template-columns:1fr}}
+
 /* hover system */
 .hov{position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .35s}
 .hov::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
@@ -370,6 +396,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:26px
 .av-meta .kicker{white-space:nowrap;letter-spacing:0.02em;font-size:13px!important}
 .kbody{position:relative;isolation:isolate}
 .kbody::before{content:"";position:absolute;inset:0;background:url("https://upload.wikimedia.org/wikipedia/commons/2/2b/Kali-dragon-icon.svg") center/62% no-repeat;opacity:.1;pointer-events:none;z-index:-1}
+@media (max-width:600px){.av-meta .kicker{white-space:normal;line-height:1.4}}
 </style>
 </head>
 <body>
@@ -410,7 +437,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:26px
       </div>
       <h1>Hi, I'm <span class="g">Danish Abbas</span></h1>
       <div class="typed" id="typed"></div>
-      <p class="sum">Penetration Tester and Cybersecurity Researcher with 2+ years of hands-on offensive security experience. I test web applications, mobile apps and APIs across live production environments and public bug bounty programmes — manual-first in Burp Suite, focused on broken access control, injection, authentication bypasses and business-logic flaws. My SOC work at Pakistan's Federal Board of Revenue gives me the defender's view too.</p>
+      <p class="sum">Penetration Tester and Cybersecurity Researcher with hands-on offensive security experience. I test web applications, mobile apps and APIs across live production environments and public bug bounty programmes — manual-first in Burp Suite, focused on broken access control, injection, authentication bypasses and business-logic flaws. My SOC work at Pakistan's Federal Board of Revenue gives me the defender's view too.</p>
       <div class="cta">
         <a class="btn p" href="#contact">Hire me →</a>
         <a class="btn" href="#certifications">View certifications</a>
@@ -426,7 +453,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:26px
   </div>
 
   <div class="stats">
-    <div class="card stat hov"><div class="num"><span data-count="2">0</span>+</div><div class="lbl">years offensive security</div></div>
+    <div class="card stat hov"><div class="num"><span data-count="60">0</span>+</div><div class="lbl">companies' programmes tested via bug bounty</div></div>
     <div class="card stat hov"><div class="num" data-count="16">0</div><div class="lbl">certifications &amp; credentials</div></div>
     <div class="card stat hov"><div class="num">#<span data-count="1">0</span></div><div class="lbl">Air University CTF — 500+ players</div></div>
     <div class="card stat hov"><div class="num">Top 1K</div><div class="lbl">EC-Council Hackers4Humanity elite pentesters worldwide</div></div>
@@ -451,7 +478,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:26px
   <p class="lead">Penetration Tester · Application Security · Cybersecurity Researcher</p>
   <div>
     <div class="card">
-      <p style="color:#c2cfdb">With 2+ years of hands-on offensive security experience, I test web applications, mobile apps and APIs across live production environments and public bug bounty programmes. My approach is manual-first: working primarily in Burp Suite, I dig into the flaws that matter most to attackers — broken access control, injection, authentication bypasses and business logic vulnerabilities.</p>
+      <p style="color:#c2cfdb">With hands-on offensive security experience, I test web applications, mobile apps and APIs across live production environments and public bug bounty programmes. My approach is manual-first: working primarily in Burp Suite, I dig into the flaws that matter most to attackers — broken access control, injection, authentication bypasses and business logic vulnerabilities.</p>
       <p style="color:#c2cfdb;margin-top:12px">To work faster and go deeper, I build custom Python tooling that automates reconnaissance and streamlines testing workflows.</p>
       <p style="color:#c2cfdb;margin-top:12px">My experience also extends to the defensive side. At Pakistan's Federal Board of Revenue (FBR), I carried out vulnerability assessments and SOC monitoring for critical national systems, which gives me a well-rounded view of how attacks unfold and how organisations detect and respond to them.</p>
       <div style="margin-top:16px" class="plats">
@@ -613,7 +640,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:26px
         <h4>Master's in Cybersecurity</h4>
         <p>Admission and scholarship / funded opportunities for a Master's degree in Cybersecurity or Information Security.</p>
         <ul>
-          <li>Research interests: offensive security, web &amp; API security, LLM/AI security</li>
+          <li>Research interests: LLM security, penetration testing, vulnerability assessment — <a href="#research-interests" class="ri-jump">see below ↓</a></li>
           <li>Graduate research or teaching assistantships</li>
           <li>Funded programmes and international scholarships</li>
           <li>BS Software Engineering (CUST) with 16 industry credentials</li>
@@ -630,6 +657,28 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:26px
         <div><span>Top creds</span><b>L|PT Master · C|PENT · CISM</b></div>
       </div>
       <a class="btn p" href="#contact" style="margin-top:18px;width:100%;justify-content:center">Get in touch →</a>
+    </div>
+  </div>
+
+  <div class="sec-h"><h3>Research Interests</h3><div class="ln"></div></div>
+  <div class="card ri" id="research-interests" style="scroll-margin-top:90px">
+    <div class="kicker" style="margin-bottom:8px">master's track</div>
+    <p class="ri-p">My research interest sits where hands-on offensive testing meets new attack surfaces. I want to study how <b>LLM-powered applications</b> fail — prompt injection, insecure output handling and over-privileged agent tools — and how to test them as rigorously as a web app or API. Alongside that, I want to make <b>penetration testing</b> and <b>vulnerability assessment</b> more evidence-driven: chaining access-control and authentication flaws into proven impact, and prioritising findings by real exploitability rather than raw scanner output.</p>
+    <div class="ri-grid">
+      <div class="ri-col"><h4>🤖 LLM Security</h4>
+        <a class="ev" href="#" data-cert="CLLMSP"><span>Credential</span>CLLMSP — Certified LLM Security Professional</a>
+        <a class="ev" href="https://courses.redteamleaders.com/exam-completion/8139fdc1dd9b1570" target="_blank" rel="noopener"><span>Verify</span>Exam completion record ↗</a>
+      </div>
+      <div class="ri-col"><h4>⚔️ Penetration Testing</h4>
+        <a class="ev" href="#" data-wu="2"><span>Write-up #03</span>JWT algorithm confusion — auth bypass (CVSS 9.1)</a>
+        <a class="ev" href="#" data-wu="6"><span>Write-up #07</span>Horizontal privilege escalation via role parameter (CVSS 9.1)</a>
+        <a class="ev" href="#pentesting"><span>Project</span>Active Directory attack lab mapped to MITRE ATT&amp;CK</a>
+      </div>
+      <div class="ri-col"><h4>🛡️ Vulnerability Assessment</h4>
+        <a class="ev" href="#about"><span>Experience</span>VA of critical national systems — FBR (via Trillium)</a>
+        <a class="ev" href="#about"><span>Experience</span>SAST + DAST with every finding validated by hand — Dependibot</a>
+        <a class="ev" href="#" data-cert="VMDR"><span>Credential</span>Qualys VMDR</a>
+      </div>
     </div>
   </div>
 </section>
@@ -704,20 +753,29 @@ const CERTS=[
  {a:"Linux 100",n:"Linux 100: Fundamentals",i:"TCM Security",d:"27 Sep 2024",id:"cert_q6shcjvz",f:"Linux 100 - TCM Security.pdf",c:"fnd"}
 ];
 
-/* ---------- router ---------- */
+/* ---------- router: all sections visible, nav scrolls + highlights ---------- */
 const pages=[...document.querySelectorAll('.page')],tabs=[...document.querySelectorAll('.tab')];
-function go(){const h=(location.hash||'#home').slice(1);const t=pages.some(p=>p.id===h)?h:'home';
-  pages.forEach(p=>p.classList.toggle('active',p.id===t));tabs.forEach(b=>b.classList.toggle('active',b.dataset.p===t));
-  document.getElementById('tabs').classList.remove('open');requestAnimationFrame(()=>window.scrollTo(0,0));if(t==='certifications')renderThumbs();if(t==='home')counters();}
-tabs.forEach(b=>b.onclick=()=>{location.hash=b.dataset.p});
-window.addEventListener('hashchange',go);
+function setActive(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));tabs.forEach(b=>b.classList.toggle('active',b.dataset.p===id))}
+tabs.forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.p);if(!t)return;
+  document.getElementById('tabs').classList.remove('open');history.replaceState(null,'','#'+b.dataset.p);t.scrollIntoView({behavior:'smooth',block:'start'});setActive(b.dataset.p)});
+if('IntersectionObserver' in window){
+  const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setActive(e.target.id)})},{rootMargin:'-45% 0px -50% 0px'});
+  pages.forEach(p=>spy.observe(p));
+  const rev=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rev.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  if(!location.hash||location.hash==='#home')pages.forEach(p=>{if(p.getBoundingClientRect().top>innerHeight){p.classList.add('rv');rev.observe(p)}});
+  const lazy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){renderThumbs();lazy.disconnect()}})},{rootMargin:'600px 0px'});
+  lazy.observe(document.getElementById('certifications'));
+}else{setTimeout(()=>renderThumbs(),0)}
+setActive((location.hash||'#home').slice(1));
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>document.getElementById('tabs').classList.remove('open')));
 document.getElementById('burger').onclick=()=>document.getElementById('tabs').classList.toggle('open');
 document.getElementById('yr').textContent=new Date().getFullYear();
 /* ---------- typed ---------- */
 (function(){const w=["Penetration Tester","Application Security Engineer","Bug Bounty Hunter","Cybersecurity Researcher","L|PT (Master) · C|PENT · CISM"];let i=0,j=0,d=false;const el=document.getElementById('typed');
  (function tick(){const s=w[i];el.textContent=s.slice(0,j);if(!d&&j<s.length)j++;else if(!d){d=true;return setTimeout(tick,1600)}else if(j>0)j--;else{d=false;i=(i+1)%w.length}setTimeout(tick,d?35:70)})();})();
 /* ---------- counters ---------- */
-function counters(){document.querySelectorAll('[data-count]').forEach(e=>{const t=+e.dataset.count;let n=0;const st=()=>{n++;e.textContent=n;if(n<t)setTimeout(st,60)};e.textContent=0;setTimeout(st,200)})}
+setTimeout(()=>counters(),300);
+function counters(){document.querySelectorAll('[data-count]').forEach(e=>{const t=+e.dataset.count;let n=0;const inc=Math.max(1,Math.ceil(t/20));const st=()=>{n=Math.min(t,n+inc);e.textContent=n;if(n<t)setTimeout(st,60)};e.textContent=0;setTimeout(st,200)})}
 /* ---------- matrix bg ---------- */
 (function(){const c=document.getElementById('matrix'),x=c.getContext('2d');let W,H,cols,drops;const ch="01アイウエオカキクケコ<>/{}$#";
  function rs(){W=c.width=innerWidth;H=c.height=innerHeight;cols=Math.floor(W/18);drops=Array(cols).fill(0).map(()=>Math.random()*H/18)}rs();addEventListener('resize',rs);
@@ -778,6 +836,10 @@ function openWU(i){const w=WUD[i];const sv=sevOf(w.m.Severity);
  document.getElementById('rdBody').innerHTML=w.h;rd.classList.add('open');rd.querySelector('.rbox').scrollTop=0;document.body.style.overflow='hidden'}
 function closeWU(){rd.classList.remove('open');document.body.style.overflow=''}
 document.getElementById('myWu').addEventListener('click',e=>{const b=e.target.closest('.mw');if(b)openWU(+b.dataset.i)});
+
+/* research-interest evidence links */
+document.querySelectorAll('.ev[data-wu]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openWU(+a.dataset.wu)}));
+document.querySelectorAll('.ev[data-cert]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const k=CERTS.findIndex(c=>c.a===a.dataset.cert);if(k>-1)openCert(k)}));
 document.getElementById('rdClose').onclick=closeWU;rd.onclick=e=>{if(e.target===rd)closeWU()};
 addEventListener('keydown',e=>{if(e.key==='Escape')closeWU()});
 const PT=[
@@ -847,7 +909,6 @@ contactForm.addEventListener('submit',async event=>{
     sendButton.textContent='Send message ↗';
   }
 });
-go();
 </script>
 </body>
 </html>
